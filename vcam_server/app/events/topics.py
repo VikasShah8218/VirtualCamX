@@ -1,14 +1,5 @@
 """ONVIF event topics supported by a virtual camera, and topic-filter matching."""
-from dataclasses import dataclass
-
-
-@dataclass(frozen=True)
-class TopicDef:
-    key: str
-    path: str  # without the tns1: prefix
-    source: tuple[tuple[str, str], ...]  # (SimpleItem name, xsd type)
-    data: tuple[tuple[str, str], ...]
-    is_property: bool = True
+from app.events.topics_base import TopicDef
 
 
 TOPICS: dict[str, TopicDef] = {
@@ -31,6 +22,11 @@ TOPICS: dict[str, TopicDef] = {
         TopicDef("signal_loss", "VideoSource/SignalLoss", (("Source", "tt:ReferenceToken"),), (("State", "xs:boolean"),)),
     ]
 }
+
+# Analytics (Profile M) topics live in app/analytics/catalog.py and are merged in here
+from app.analytics.catalog import ANALYTICS_TOPICS  # noqa: E402
+
+TOPICS.update({t.key: t for t in ANALYTICS_TOPICS})
 
 # Simulator "kinds" -> topics they raise
 KIND_TOPICS = {

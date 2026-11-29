@@ -72,6 +72,7 @@ def _topic_set_xml(keys: list[str]) -> Xml:
             desc = el(
                 "tt:MessageDescription",
                 el("tt:Source", [el("tt:SimpleItemDescription", Name=n, Type=t) for n, t in d.source]),
+                el("tt:Key", [el("tt:SimpleItemDescription", Name=n, Type=t) for n, t in d.key_items]) if d.key_items else None,
                 el("tt:Data", [el("tt:SimpleItemDescription", Name=n, Type=t) for n, t in d.data]),
                 IsProperty=d.is_property,
             )

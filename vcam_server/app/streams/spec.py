@@ -43,6 +43,13 @@ def _input(rt: "CameraRuntime") -> tuple[InputSpec, str | None]:
     return InputSpec(kind="test", pattern=src.pattern), None
 
 
+def _ai_boxes(rt: "CameraRuntime", mode: str) -> int:
+    from app.analytics.overlay import POOL_SIZE
+
+    an = rt.state.analytics
+    return POOL_SIZE if mode == "encode" and an.enabled and an.draw_objects and rt.state.capabilities.has_analytics else 0
+
+
 def build_spec(rt: "CameraRuntime") -> StreamSpec:
     st = rt.state
     vs = st.video_source
@@ -90,5 +97,6 @@ def build_spec(rt: "CameraRuntime") -> StreamSpec:
         font=rt.manager.font_rel,
         snapshot_file=f"snapshots/{rt.path_prefix}.jpg" if mode == "encode" else None,
         zmq_port=settings.zmq_base_port + rt.number if mode == "encode" else 0,
+        ai_boxes=_ai_boxes(rt, mode),
         live=live_params(rt),
     )

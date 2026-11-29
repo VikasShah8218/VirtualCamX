@@ -58,7 +58,7 @@ async def get_capabilities(ctx: OnvifContext):
     cats = {c.text.strip() for c in children(ctx.body, "Category") if c.text} or {"All"}
     st = ctx.state
     want = lambda c: "All" in cats or c in cats  # noqa: E731
-    if not any(want(c) for c in ("Device", "Events", "Imaging", "Media", "PTZ")):
+    if not any(want(c) for c in ("Analytics", "Device", "Events", "Imaging", "Media", "PTZ")):
         raise OnvifFault("Receiver", ["ter:ActionNotSupported", "ter:NoSuchService"], "Requested capability category not supported")
     device = el(
         "tt:Device",
@@ -93,6 +93,12 @@ async def get_capabilities(ctx: OnvifContext):
         el("tt:Extension", el("tt:ProfileCapabilities", el("tt:MaximumNumberOfProfiles", st.capabilities.max_profiles))),
     ) if want("Media") else None
     ptz = el("tt:PTZ", el("tt:XAddr", ctx.xaddr(NS.PTZ))) if want("PTZ") and st.capabilities.has_ptz else None
+    analytics = el(
+        "tt:Analytics",
+        el("tt:XAddr", ctx.xaddr(NS.ANALYTICS)),
+        el("tt:RuleSupport", True),
+        el("tt:AnalyticsModuleSupport", True),
+    ) if want("Analytics") and st.capabilities.has_analytics else None
     ext = el(
         "tt:Extension",
         el(
@@ -101,7 +107,7 @@ async def get_capabilities(ctx: OnvifContext):
             el("tt:AudioSources", 0), el("tt:AudioOutputs", 0), el("tt:RelayOutputs", len(st.io.relays)),
         ),
     ) if "All" in cats else None
-    return _resp("GetCapabilities", el("tds:Capabilities", device, events, imaging, media, ptz, ext))
+    return _resp("GetCapabilities", el("tds:Capabilities", analytics, device, events, imaging, media, ptz, ext))
 
 
 @onvif_operation(D, "GetWsdlUrl", Access.PRE_AUTH)

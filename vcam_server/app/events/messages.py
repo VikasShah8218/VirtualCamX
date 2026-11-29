@@ -1,4 +1,4 @@
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from datetime import datetime
 
 from app.onvif.xml import Xml, el
@@ -12,13 +12,14 @@ class EventMessage:
     operation: str  # Initialized | Changed | Deleted
     source: list[tuple[str, str]]
     data: list[tuple[str, str]]
+    key: list[tuple[str, str]] = field(default_factory=list)
 
     def to_json(self) -> dict:
         return {
             "topic": f"tns1:{self.topic}",
             "utc_time": iso_z(self.utc_time),
             "operation": self.operation,
-            "source": dict(self.source),
+            "source": {**dict(self.source), **dict(self.key)},
             "data": dict(self.data),
         }
 
@@ -33,6 +34,7 @@ def notification_message_xml(msg: EventMessage, subscription_address: str | None
             el(
                 "tt:Message",
                 el("tt:Source", [el("tt:SimpleItem", Name=n, Value=v) for n, v in msg.source]),
+                el("tt:Key", [el("tt:SimpleItem", Name=n, Value=v) for n, v in msg.key]) if msg.key else None,
                 el("tt:Data", [el("tt:SimpleItem", Name=n, Value=v) for n, v in msg.data]),
                 UtcTime=iso_z(msg.utc_time),
                 PropertyOperation=msg.operation,

@@ -4,8 +4,9 @@ from app.onvif import namespaces as NS
 from app.onvif.dispatcher import Access, OnvifContext, onvif_operation
 from app.onvif.faults import OnvifFault, no_config, no_profile
 from app.onvif.handlers import service_caps
-from app.onvif.handlers.common import int_range, osd_xml, profile1_xml, resolution, vec1_xml, vsc_xml
-from app.onvif.xml import child, el, num, text
+from app.onvif.handlers.analytics_common import metadata_config_xml, metadata_options_xml, va_config_xml
+from app.onvif.handlers.common import int_range, osd_xml, profile1_xml, resolution, stream_path_key, vec1_xml, vsc_xml
+from app.onvif.xml import boolean, child, el, num, text
 
 M = NS.MEDIA
 
@@ -52,7 +53,8 @@ async def delete_profile(ctx: OnvifContext):
     return _resp("DeleteProfile")
 
 
-for _kind, _op in (("vsc", "VideoSourceConfiguration"), ("vec", "VideoEncoderConfiguration"), ("ptz", "PTZConfiguration")):
+for _kind, _op in (("vsc", "VideoSourceConfiguration"), ("vec", "VideoEncoderConfiguration"), ("ptz", "PTZConfiguration"),
+                  ("va", "VideoAnalyticsConfiguration"), ("meta", "MetadataConfiguration")):
     def _make(kind=_kind, op=_op):
         @onvif_operation(M, f"Add{op}", Access.ACTUATE)
         async def add(ctx: OnvifContext):
@@ -254,9 +256,8 @@ async def get_guaranteed_instances(ctx: OnvifContext):
 for _op, _tag in (
     ("GetAudioSources", None), ("GetAudioSourceConfigurations", None), ("GetAudioEncoderConfigurations", None),
     ("GetAudioOutputs", None), ("GetAudioOutputConfigurations", None), ("GetAudioDecoderConfigurations", None),
-    ("GetMetadataConfigurations", None), ("GetVideoAnalyticsConfigurations", None), ("GetVideoOutputs", None),
+    ("GetVideoOutputs", None),
     ("GetCompatibleAudioSourceConfigurations", None), ("GetCompatibleAudioEncoderConfigurations", None),
-    ("GetCompatibleMetadataConfigurations", None), ("GetCompatibleVideoAnalyticsConfigurations", None),
 ):
     def _make_empty(op=_op):
         @onvif_operation(M, op, Access.READ_MEDIA)
@@ -266,9 +267,101 @@ for _op, _tag in (
     _make_empty()
 
 
+# ---- metadata / video analytics (Profile M; empty lists on cameras without analytics) ----------
+
+def _ai(ctx: OnvifContext) -> bool:
+    return ctx.state.capabilities.has_analytics
+
+
+@onvif_operation(M, "GetMetadataConfigurations", Access.READ_MEDIA)
+async def get_metadata_configs(ctx: OnvifContext):
+    return _resp("GetMetadataConfigurations", metadata_config_xml("trt:Configurations", ctx.state) if _ai(ctx) else None)
+
+
+@onvif_operation(M, "GetCompatibleMetadataConfigurations", Access.READ_MEDIA)
+async def get_compatible_metadata_configs(ctx: OnvifContext):
+    _profile(ctx, text(ctx.body, "ProfileToken"))
+    return _resp("GetCompatibleMetadataConfigurations", metadata_config_xml("trt:Configurations", ctx.state) if _ai(ctx) else None)
+
+
+@onvif_operation(M, "GetMetadataConfiguration", Access.READ_MEDIA)
+async def get_metadata_config(ctx: OnvifContext):
+    from app.analytics.models import META_TOKEN
+
+    token = text(ctx.body, "ConfigurationToken")
+    if not _ai(ctx) or token != META_TOKEN:
+        raise no_config(token)
+    return _resp("GetMetadataConfiguration", metadata_config_xml("trt:Configuration", ctx.state))
+
+
 @onvif_operation(M, "GetMetadataConfigurationOptions", Access.READ_MEDIA)
 async def get_metadata_options(ctx: OnvifContext):
-    return _resp("GetMetadataConfigurationOptions", el("trt:Options", el("tt:PTZStatusFilterOptions", el("tt:PanTiltStatusSupported", False), el("tt:ZoomStatusSupported", False))))
+    return _resp("GetMetadataConfigurationOptions", metadata_options_xml("trt:Options", ctx.state))
+
+
+async def set_metadata_from_xml(ctx: OnvifContext, cfg) -> None:
+    from app.analytics.models import META_TOKEN
+
+    token = cfg.get("token") if cfg is not None else None
+    if not _ai(ctx) or token != META_TOKEN:
+        raise no_config(token)
+    name = text(cfg, "Name")
+    analytics = boolean(cfg, "Analytics")
+    has_events = child(cfg, "Events") is not None
+    ptz = boolean(cfg, "PTZStatus", "Status")
+
+    def mut(st):
+        md = st.analytics.metadata
+        if name:
+            md.name = name
+        if analytics is not None:
+            md.analytics = analytics
+        md.events = has_events
+        if ptz is not None:
+            md.ptz_status = ptz
+
+    await ctx.runtime.update(mut, {"analytics"})
+
+
+@onvif_operation(M, "SetMetadataConfiguration", Access.ACTUATE)
+async def set_metadata_config(ctx: OnvifContext):
+    await set_metadata_from_xml(ctx, child(ctx.body, "Configuration"))
+    return _resp("SetMetadataConfiguration")
+
+
+@onvif_operation(M, "GetVideoAnalyticsConfigurations", Access.READ_MEDIA)
+async def get_va_configs(ctx: OnvifContext):
+    return _resp("GetVideoAnalyticsConfigurations", va_config_xml("trt:Configurations", ctx.state) if _ai(ctx) else None)
+
+
+@onvif_operation(M, "GetCompatibleVideoAnalyticsConfigurations", Access.READ_MEDIA)
+async def get_compatible_va_configs(ctx: OnvifContext):
+    _profile(ctx, text(ctx.body, "ProfileToken"))
+    return _resp("GetCompatibleVideoAnalyticsConfigurations", va_config_xml("trt:Configurations", ctx.state) if _ai(ctx) else None)
+
+
+@onvif_operation(M, "GetVideoAnalyticsConfiguration", Access.READ_MEDIA)
+async def get_va_config(ctx: OnvifContext):
+    from app.analytics.models import VA_TOKEN
+
+    token = text(ctx.body, "ConfigurationToken")
+    if not _ai(ctx) or token != VA_TOKEN:
+        raise no_config(token)
+    return _resp("GetVideoAnalyticsConfiguration", va_config_xml("trt:Configuration", ctx.state))
+
+
+@onvif_operation(M, "SetVideoAnalyticsConfiguration", Access.ACTUATE)
+async def set_va_config(ctx: OnvifContext):
+    from app.analytics.models import VA_TOKEN
+
+    cfg = child(ctx.body, "Configuration")
+    token = cfg.get("token") if cfg is not None else None
+    if not _ai(ctx) or token != VA_TOKEN:
+        raise no_config(token)
+    name = text(cfg, "Name")
+    if name:
+        await ctx.runtime.update(lambda st: setattr(st.analytics, "va_name", name), {"analytics"})
+    return _resp("SetVideoAnalyticsConfiguration")
 
 
 # ---- streaming -------------------------------------------------------------------------------
@@ -278,7 +371,7 @@ def stream_key_for_profile(ctx: OnvifContext, token: str | None) -> str:
     e = ctx.state.encoder(p.vec_token) if p.vec_token else None
     if e is None:
         raise OnvifFault("Sender", ["ter:InvalidArgVal", "ter:IncompleteConfiguration"], "Profile has no video encoder configuration")
-    return e.stream_key
+    return stream_path_key(ctx.state, p, e.stream_key)
 
 
 @onvif_operation(M, "GetStreamUri", Access.READ_MEDIA)

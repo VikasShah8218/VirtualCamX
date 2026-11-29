@@ -26,6 +26,7 @@ const TABS = [
   { id: "image", label: "Image", load: () => import("./tabs/ImageTab").then((m) => ({ default: m.ImageTab })) },
   { id: "osd", label: "OSD", load: () => import("./tabs/OsdTab").then((m) => ({ default: m.OsdTab })) },
   { id: "events", label: "I/O & Events", load: () => import("./tabs/EventsTab").then((m) => ({ default: m.EventsTab })) },
+  { id: "analytics", label: "Analytics", load: () => import("@/features/analytics/AnalyticsTab").then((m) => ({ default: m.AnalyticsTab })) },
   { id: "faults", label: "Faults", load: () => import("./tabs/FaultsTab").then((m) => ({ default: m.FaultsTab })) },
   { id: "users", label: "Users", load: () => import("./tabs/UsersTab").then((m) => ({ default: m.UsersTab })) },
   { id: "network", label: "Network & Time", load: () => import("./tabs/NetworkTab").then((m) => ({ default: m.NetworkTab })) },
@@ -76,6 +77,7 @@ export function CameraDetailPage() {
               <TabsTrigger key={t.id} value={t.id} className="px-3">
                 {t.label}
                 {t.id === "faults" && c.faults.length > 0 && <span className="ml-1 rounded-full bg-status-fault/25 px-1.5 text-[10px] text-status-fault">{c.faults.length}</span>}
+                {t.id === "analytics" && c.analytics_enabled && <span className="ml-1 rounded-full bg-primary/20 px-1.5 text-[10px] text-primary">AI</span>}
               </TabsTrigger>
             ))}
           </TabsList>

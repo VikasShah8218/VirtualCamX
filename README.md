@@ -72,6 +72,7 @@ demand. VirtualCamX gives you all of that from software, repeatably.
 | Imaging | brightness, contrast, saturation, sharpness — **applied live to the video** |
 | PTZ | continuous / absolute / relative move, presets, home — **really pans/zooms the picture** (digital PTZ) |
 | DeviceIO | relay outputs and digital inputs |
+| Analytics (Profile M) | AI cameras: analytics modules and rules (Create/Modify/Delete), metadata + analytics configurations in Media/Media2 |
 
 - **Security:** WS-Security UsernameToken (digest + text) and HTTP Digest, like real cameras.
 - **SOAP 1.1 and 1.2**, WS-Discovery (Hello / Probe / Bye) on UDP 3702.
@@ -86,6 +87,22 @@ demand. VirtualCamX gives you all of that from software, repeatably.
 - **Main / sub / third streams**, H.264 and H.265, RTSP over UDP/TCP.
 - **OSD:** clock, camera name, event alerts.
 - **Snapshots** (JPEG) over HTTP, like real cameras.
+
+### AI analytics (ONVIF Profile M simulation)
+- **AI camera templates** (`ai_bullet_4mp`, `ai_face_2mp`, `ai_lpr_2mp`, `ai_ptz_4mp`) — or turn any camera into
+  an AI camera from its **Analytics** tab (or for many cameras at once with the bulk **Analytics** menu).
+- **Simulated scenes** — people, vehicles, bikes, animals and faces moving through the picture: busy street,
+  parking gate, shop-door counting, perimeter at night, loitering at an ATM, crowd stress test. Reproducible with a seed.
+- **Rules** drawn on the live video: intrusion zones, line crossing (with direction), counting (in/out),
+  loitering, region motion, face recognition and license plate recognition with allow/block lists.
+- What the NVR gets, exactly like a real AI camera:
+  - **Analytics events** (`tns1:RuleEngine/...`) over PullPoint and push;
+  - a **metadata stream**: a `vnd.onvif.metadata` RTSP track next to the video (stream URI ends in `_ai`) with
+    bounding boxes, classes, confidence, object IDs, vehicle type and plate number, at up to 25 fps;
+  - the **ONVIF Analytics service** to read and create rules.
+- **Spawn buttons** ("person crosses the line now", "blocked plate at the gate", "known face"…),
+  optional **boxes drawn on the video**, AI alerts in the OSD, and **AI faults** (event storm, broken metadata,
+  metadata clock skew, metadata gap).
 
 ### Test tools
 - **Event simulator** — fire motion, tamper, inputs and alarms manually, on a schedule, randomly,
@@ -397,10 +414,12 @@ set VCAM_IT=192.168.1.8:8005 && pytest -m integration   :: against a running cam
 
 py tools\onvif_smoke.py <host> <port> admin admin123    :: acts like an NVR: runs the whole ONVIF flow
 py tools\wsd_probe.py 3                                 :: "search devices" from the command line
+py tools\onvif_analytics_smoke.py <host> <port>        :: Profile M: analytics service, rules, events, metadata track
+py tools\metadata_probe.py rtsp://admin:admin123@<host>:8554/cam001/main_ai 5   :: read a metadata track like an NVR
 ```
 
 The ONVIF smoke test (built on `onvif-zeep`, the same library many NVRs/tools use) passes
-35/35 checks on PTZ cameras and 31/31 on fixed cameras.
+35/35 checks on PTZ cameras and 31/31 on fixed cameras; the Profile M smoke test passes 15/15 on AI cameras.
 
 ## Status & roadmap
 
@@ -408,6 +427,7 @@ The ONVIF smoke test (built on `onvif-zeep`, the same library many NVRs/tools us
 - Backend: everything listed under [Features](#features), tested with the smoke test, real NVRs
   and WS-Discovery on a live network.
 - Manager web UI: all pages.
+- AI analytics (ONVIF Profile M simulation): events, metadata stream, Analytics service, Analytics tab.
 
 **In progress**
 - **Per-camera web page** (`http://<host>:<camera-port>/`) — the "real camera" login page with
@@ -417,7 +437,9 @@ The ONVIF smoke test (built on `onvif-zeep`, the same library many NVRs/tools us
 - IP Mode (one IP address per camera instead of one port)
 - HTTPS, audio, multicast
 - Folder playlists, shared passthrough feeds, privacy masks
-- ONVIF Profile G (recording) and M (analytics)
+- ONVIF Profile G (recording)
+- Analytics: vendor dialects (Hikvision/Dahua/Axis-style topics, built from real captures), face/plate crop images,
+  replaying detections from real footage (annotation files)
 
 ## Documentation
 

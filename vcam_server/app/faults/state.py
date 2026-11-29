@@ -13,6 +13,11 @@ FAULT_TYPES: dict[str, dict] = {
     "password_changed": {"label": "Password changed", "desc": "All logins fail with NotAuthorized", "params": {}},
     "flapping": {"label": "Flapping", "desc": "Goes offline/online on a schedule", "params": {"offline_s": 10, "online_s": 30}},
     "onvif_error": {"label": "ONVIF error", "desc": "Return a SOAP fault for selected operations", "params": {"operations": ["GetStreamUri"]}},
+    # analytics (AI cameras only)
+    "ai_event_storm": {"label": "AI event storm", "desc": "Flood line-crossing events (tests NVR queues)", "params": {"events_per_s": 50}},
+    "ai_metadata_malformed": {"label": "Bad metadata", "desc": "Send broken XML in N% of metadata frames", "params": {"percent": 20}},
+    "ai_metadata_skew": {"label": "Metadata clock skew", "desc": "Metadata timestamps off from the video by N s", "params": {"offset_s": 5}},
+    "ai_metadata_gap": {"label": "Metadata gap", "desc": "Metadata stops while the video continues", "params": {}},
 }
 
 

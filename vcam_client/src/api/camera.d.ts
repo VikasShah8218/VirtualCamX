@@ -492,6 +492,115 @@ export interface paths {
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
+        /** AnalyticsModule */
+        AnalyticsModule: {
+            /** Token */
+            token: string;
+            /**
+             * Type
+             * @enum {string}
+             */
+            type: "cell_motion" | "object_detection" | "face_recognition" | "lpr";
+            /**
+             * Enabled
+             * @default true
+             */
+            enabled: boolean;
+            /**
+             * Sensitivity
+             * @default 50
+             */
+            sensitivity: number;
+            /** Classes */
+            classes: ("Human" | "Face" | "Vehicle" | "Bike" | "Animal")[];
+        };
+        /** AnalyticsRule */
+        AnalyticsRule: {
+            /** Token */
+            token: string;
+            /**
+             * Type
+             * @enum {string}
+             */
+            type: "field" | "line" | "counting" | "loitering" | "region_motion" | "face" | "lpr";
+            /**
+             * Enabled
+             * @default true
+             */
+            enabled: boolean;
+            /** Classes */
+            classes: ("Human" | "Face" | "Vehicle" | "Bike" | "Animal")[];
+            /** Polygon */
+            polygon: [
+                number,
+                number
+            ][];
+            /** Line */
+            line: [
+                number,
+                number
+            ][];
+            /**
+             * Direction
+             * @default Any
+             * @enum {string}
+             */
+            direction: "Any" | "Left" | "Right";
+            /**
+             * Time Threshold S
+             * @default 10
+             */
+            time_threshold_s: number;
+            /**
+             * Report Interval S
+             * @default 0
+             */
+            report_interval_s: number;
+            /**
+             * Min Likelihood
+             * @default 0
+             */
+            min_likelihood: number;
+        };
+        /** AnalyticsState */
+        AnalyticsState: {
+            /**
+             * Enabled
+             * @default false
+             */
+            enabled: boolean;
+            /**
+             * Dialect
+             * @default onvif
+             * @constant
+             */
+            dialect: "onvif";
+            /**
+             * Va Name
+             * @default VideoAnalyticsConfig_1
+             */
+            va_name: string;
+            /** Modules */
+            modules: components["schemas"]["AnalyticsModule"][];
+            /** Rules */
+            rules: components["schemas"]["AnalyticsRule"][];
+            metadata: components["schemas"]["MetadataSettings"];
+            scenario: components["schemas"]["ScenarioSettings"];
+            /**
+             * Motion From Objects
+             * @default true
+             */
+            motion_from_objects: boolean;
+            /**
+             * Draw Objects
+             * @default false
+             */
+            draw_objects: boolean;
+            /** Faces */
+            faces: components["schemas"]["FaceEntry"][];
+            /** Plates */
+            plates: components["schemas"]["PlateEntry"][];
+        };
         /** Body_firmware_api_cam_v1_system_firmware_post */
         Body_firmware_api_cam_v1_system_firmware_post: {
             /** File */
@@ -540,6 +649,7 @@ export interface components {
             motion: components["schemas"]["MotionConfig"];
             security: components["schemas"]["SecurityState"];
             capabilities: components["schemas"]["Capabilities"];
+            analytics: components["schemas"]["AnalyticsState"];
         };
         /** Capabilities */
         Capabilities: {
@@ -548,6 +658,11 @@ export interface components {
              * @default false
              */
             has_ptz: boolean;
+            /**
+             * Has Analytics
+             * @default false
+             */
+            has_analytics: boolean;
             /**
              * Has Audio
              * @default false
@@ -600,6 +715,19 @@ export interface components {
              * @default false
              */
             active: boolean;
+        };
+        /** FaceEntry */
+        FaceEntry: {
+            /** Id */
+            id: string;
+            /** Name */
+            name: string;
+            /**
+             * List
+             * @default allow
+             * @enum {string}
+             */
+            list: "allow" | "block";
         };
         /** HTTPValidationError */
         HTTPValidationError: {
@@ -757,6 +885,55 @@ export interface components {
             vec_token: string | null;
             /** Ptz Token */
             ptz_token: string | null;
+            /** Va Token */
+            va_token: string | null;
+            /** Meta Token */
+            meta_token: string | null;
+        };
+        /** MetadataSettings */
+        MetadataSettings: {
+            /**
+             * Name
+             * @default MetadataConfig_1
+             */
+            name: string;
+            /**
+             * Fps
+             * @default 10
+             */
+            fps: number;
+            /**
+             * Analytics
+             * @default true
+             */
+            analytics: boolean;
+            /**
+             * Events
+             * @default true
+             */
+            events: boolean;
+            /**
+             * Ptz Status
+             * @default false
+             */
+            ptz_status: boolean;
+            /**
+             * Image Mode
+             * @default none
+             * @enum {string}
+             */
+            image_mode: "none" | "ref" | "inline";
+            /**
+             * Class Schema
+             * @default type
+             * @enum {string}
+             */
+            class_schema: "type" | "candidate";
+            /**
+             * Session Timeout S
+             * @default 60
+             */
+            session_timeout_s: number;
         };
         /** MotionConfig */
         MotionConfig: {
@@ -889,6 +1066,27 @@ export interface components {
              * @default true
              */
             enabled: boolean;
+        };
+        /** PlateEntry */
+        PlateEntry: {
+            /** Plate */
+            plate: string;
+            /**
+             * Country
+             * @default IN
+             */
+            country: string;
+            /**
+             * Owner
+             * @default
+             */
+            owner: string;
+            /**
+             * List
+             * @default allow
+             * @enum {string}
+             */
+            list: "allow" | "block";
         };
         /** PtzConfigModel */
         PtzConfigModel: {
@@ -1032,6 +1230,38 @@ export interface components {
              * @default false
              */
             active: boolean;
+        };
+        /** ScenarioSettings */
+        ScenarioSettings: {
+            /** Key */
+            key: string | null;
+            /**
+             * Density
+             * @default 1
+             */
+            density: number;
+            /**
+             * Speed
+             * @default 1
+             */
+            speed: number;
+            /** Seed */
+            seed: number | null;
+            /**
+             * Likelihood Min
+             * @default 0.75
+             */
+            likelihood_min: number;
+            /**
+             * Likelihood Max
+             * @default 0.98
+             */
+            likelihood_max: number;
+            /**
+             * False Positive Rate
+             * @default 0
+             */
+            false_positive_rate: number;
         };
         /** SecurityState */
         SecurityState: {

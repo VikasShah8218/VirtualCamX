@@ -71,6 +71,58 @@ BUILTIN_TEMPLATES: dict[str, dict] = {
         "inputs": 2,
         "relays": 1,
     },
+    "ai_bullet_4mp": {
+        "name": "AI Bullet 4MP (human/vehicle)",
+        "model": "VCX-AIB4MP",
+        "native": (2560, 1440),
+        "main_res": [(2560, 1440), (1920, 1080), (1280, 720)],
+        "main": ("H264", 2560, 1440, 20, 6144),
+        "sub": ("H264", 640, 360, 15, 512),
+        "third": None,
+        "ptz": False,
+        "inputs": 1,
+        "relays": 1,
+        "analytics": "ai",
+    },
+    "ai_face_2mp": {
+        "name": "AI Face Dome 2MP",
+        "model": "VCX-AIF2MP",
+        "native": (1920, 1080),
+        "main_res": [(1920, 1080), (1280, 720)],
+        "main": ("H264", 1920, 1080, 25, 4096),
+        "sub": ("H264", 640, 360, 15, 512),
+        "third": None,
+        "ptz": False,
+        "inputs": 1,
+        "relays": 1,
+        "analytics": "face",
+    },
+    "ai_lpr_2mp": {
+        "name": "AI LPR Bullet 2MP",
+        "model": "VCX-LPR2MP",
+        "native": (1920, 1080),
+        "main_res": [(1920, 1080), (1280, 720)],
+        "main": ("H264", 1920, 1080, 25, 4096),
+        "sub": ("H264", 640, 360, 15, 512),
+        "third": None,
+        "ptz": False,
+        "inputs": 1,
+        "relays": 1,
+        "analytics": "lpr",
+    },
+    "ai_ptz_4mp": {
+        "name": "AI PTZ 4MP",
+        "model": "VCX-AIPTZ4MP",
+        "native": (2560, 1440),
+        "main_res": [(2560, 1440), (1920, 1080), (1280, 720)],
+        "main": ("H264", 2560, 1440, 20, 6144),
+        "sub": ("H264", 704, 576, 15, 512),
+        "third": None,
+        "ptz": True,
+        "inputs": 2,
+        "relays": 1,
+        "analytics": "ai",
+    },
     "lowend_720p": {
         "name": "Low-end 720p",
         "model": "VCX-L720",
@@ -134,7 +186,7 @@ def build_state(template: dict, *, name: str, serial: str, mac: str, endpoint_uu
     if template["ptz"]:
         scopes.insert(1, "onvif://www.onvif.org/type/ptz")
 
-    return CameraState(
+    state = CameraState(
         identity=Identity(model=model, serial_number=serial, mac=mac, endpoint_uuid=endpoint_uuid),
         scopes=scopes,
         video_source=VideoSource(width=native_w, height=native_h, framerate=float(max(s[1][3] for s in slots if s[1]))),
@@ -152,3 +204,24 @@ def build_state(template: dict, *, name: str, serial: str, mac: str, endpoint_uu
         ),
         capabilities=Capabilities(has_ptz=template["ptz"], stream_options=stream_options),
     )
+    if template.get("analytics"):
+        enable_analytics(state, template["analytics"])
+    return state
+
+
+def enable_analytics(state: CameraState, kind: str = "ai") -> None:
+    """Make a camera an AI camera (Profile M): analytics config, scopes, metadata on main/sub profiles."""
+    from app.analytics.models import META_TOKEN, VA_TOKEN, default_analytics
+
+    state.capabilities.has_analytics = True
+    if not state.analytics.modules:
+        state.analytics = default_analytics(kind)
+    state.analytics.enabled = True
+    for scope in ("onvif://www.onvif.org/Profile/M", "onvif://www.onvif.org/type/video_analytics"):
+        if scope not in state.scopes:
+            state.scopes.insert(1, scope)
+    for p in state.profiles:
+        e = state.encoder(p.vec_token) if p.vec_token else None
+        if e and e.stream_key in ("main", "sub"):
+            p.va_token = p.va_token or VA_TOKEN
+            p.meta_token = p.meta_token or META_TOKEN

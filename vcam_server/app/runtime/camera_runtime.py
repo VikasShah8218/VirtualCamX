@@ -9,6 +9,7 @@ from datetime import datetime, timedelta
 from enum import Enum
 from typing import TYPE_CHECKING
 
+from app.analytics.engine import AnalyticsEngine
 from app.cameras.state import CameraState
 from app.events.broker import EventBroker
 from app.faults.state import FaultSet
@@ -27,7 +28,7 @@ if TYPE_CHECKING:
 logger = logging.getLogger("vcam.camera")
 
 # Sections whose change affects the video pipeline
-STREAM_SECTIONS = {"source", "stream", "encoders", "imaging", "osd", "video_source", "faults", "ptz_position"}
+STREAM_SECTIONS = {"source", "stream", "encoders", "imaging", "osd", "video_source", "faults", "ptz_position", "analytics"}
 
 
 class CameraStatus(str, Enum):
@@ -63,6 +64,7 @@ class CameraRuntime:
         self.ptz = PtzController(self._on_ptz_move)
         self.ptz.pan, self.ptz.tilt, self.ptz.zoom = self.state.ptz.home_pan, self.state.ptz.home_tilt, self.state.ptz.home_zoom
         self.worker = StreamWorker(self)
+        self.analytics = AnalyticsEngine(self)
         self.faults = FaultSet()
         self.listener: CameraListener | None = None
         self.nonces = NonceCache(max(60, settings.wssec_time_tolerance_s * 2))
@@ -71,6 +73,7 @@ class CameraRuntime:
         self.life_lock = asyncio.Lock()
         self._pulse_handles: dict[str, asyncio.TimerHandle] = {}
         self._osd_event_text = ""
+        self._osd_flash: dict[str, float] = {}  # analytics alert text -> show until (monotonic)
         self._osd_written: dict[str, str] = {}
         self._reboot_task: asyncio.Task | None = None
         self._relay_timers: dict[str, asyncio.TimerHandle] = {}
@@ -82,6 +85,9 @@ class CameraRuntime:
 
     def advertised_ip(self) -> str:
         return self.ip if self.addr_mode == "ip" and self.ip else self.manager.host_ip
+
+    def is_running(self) -> bool:
+        return self.status == CameraStatus.RUNNING
 
     def bind_addr(self) -> tuple[str, int]:
         if self.addr_mode == "ip" and self.ip:
@@ -144,6 +150,7 @@ class CameraRuntime:
         self.manager.wsd_hello(self)
         self.status = final_status
         self.log(f"started: {self.urls()['onvif']}")
+        self.analytics.start()
         self._publish_status()
 
     async def _open_listener(self) -> bool:
@@ -172,6 +179,7 @@ class CameraRuntime:
             return
         self.status = CameraStatus.STOPPING
         self.manager.wsd_bye(self)
+        await self.analytics.stop()
         await self._close_listener()
         self.broker.close_all()
         self.ptz.shutdown()
@@ -223,6 +231,7 @@ class CameraRuntime:
     async def update(self, mutator: Callable[[CameraState], None], sections: set[str]) -> CameraState:
         """The single write path for camera config (ONVIF, camera web API and Manager API)."""
         async with self.state_lock:
+            before_analytics = self.state.analytics
             new = self.state.model_copy(deep=True)
             mutator(new)
             new = CameraState.model_validate(new.model_dump())
@@ -230,6 +239,8 @@ class CameraRuntime:
             self.state_version += 1
             self.manager.mark_dirty(self.camera_id)
         self.on_state_changed(sections)
+        if sections & {"analytics", "profiles"}:
+            await self.analytics.reconfigure(before_analytics)
         return self.state
 
     def on_state_changed(self, sections: set[str]) -> None:
@@ -266,7 +277,7 @@ class CameraRuntime:
                 texts[item.token] = now.strftime(onvif_fmt_to_strftime(item.time_format))
             else:
                 texts[item.token] = now.strftime(onvif_fmt_to_strftime(f"{item.date_format} {item.time_format}"))
-        texts["OSD_EVENT"] = self._osd_event_text or " "
+        texts["OSD_EVENT"] = self._event_text() or " "
         for token, txt in texts.items():
             if not force and self._osd_written.get(token) == txt:
                 continue
@@ -278,7 +289,36 @@ class CameraRuntime:
                 pass  # next tick retries
 
     # ---- events ----------------------------------------------------------------------------------
+    def _event_text(self) -> str:
+        import time
+
+        now = time.monotonic()
+        self._osd_flash = {k: v for k, v in self._osd_flash.items() if v > now}
+        return "  ".join([t for t in [self._osd_event_text] if t] + list(self._osd_flash)[-2:])
+
+    def _flash_analytics(self, msg) -> None:
+        import time
+
+        d = dict(msg.data)
+        label = {
+            "RuleEngine/LineDetector/Crossed": "LINE CROSSING",
+            "RuleEngine/Recognition/Face": f"FACE {d.get('Name', '')}".strip(),
+            "RuleEngine/Recognition/LicensePlate": f"PLATE {d.get('PlateNumber', '')}".strip(),
+            "RuleEngine/FieldDetector/ObjectsInside": "INTRUSION" if d.get("IsInside") == "true" else None,
+            "RuleEngine/LoiteringDetector/ObjectIsLoitering": "LOITERING" if d.get("IsLoitering") == "true" else None,
+        }.get(msg.topic)
+        if label:
+            if d.get("List") == "block":
+                label += " (BLOCKED)"
+            self._osd_flash.pop(label, None)
+            self._osd_flash[label] = time.monotonic() + 3.0
+
     def on_event_published(self, key: str, msg) -> None:
+        self.analytics.on_event(msg)
+        if msg.topic.startswith("RuleEngine/") and "CellMotion" not in msg.topic:
+            self._flash_analytics(msg)
+            self.write_osd_files()
+            return
         active = []
         for k, label in (("motion_alarm", "MOTION"), ("tamper", "TAMPER"), ("signal_loss", "VIDEO LOSS")):
             v = self.broker.property_value(k, [("Source", self.state.video_source.token)])
@@ -374,6 +414,8 @@ class CameraRuntime:
             "faults": self.faults.list(),
             "subscriptions": self.broker.count(),
             "has_ptz": self.state.capabilities.has_ptz,
+            "has_analytics": self.state.capabilities.has_analytics,
+            "analytics_enabled": self.state.analytics.enabled,
             "identity": self.state.identity.model_dump(),
         }
 

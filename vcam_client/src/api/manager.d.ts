@@ -1027,6 +1027,194 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/analytics/catalog": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Catalog */
+        get: operations["catalog_api_v1_analytics_catalog_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/cameras/{camera_id}/analytics": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Analytics */
+        get: operations["get_analytics_api_v1_cameras__camera_id__analytics_get"];
+        /** Put Analytics */
+        put: operations["put_analytics_api_v1_cameras__camera_id__analytics_put"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/cameras/{camera_id}/analytics/enable": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Enable */
+        post: operations["enable_api_v1_cameras__camera_id__analytics_enable_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/cameras/{camera_id}/analytics/disable": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Disable */
+        post: operations["disable_api_v1_cameras__camera_id__analytics_disable_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/cameras/{camera_id}/analytics/spawn": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Spawn */
+        post: operations["spawn_api_v1_cameras__camera_id__analytics_spawn_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/cameras/{camera_id}/analytics/clear": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Clear */
+        post: operations["clear_api_v1_cameras__camera_id__analytics_clear_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/cameras/{camera_id}/analytics/counters/{rule}/reset": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Reset Counter */
+        post: operations["reset_counter_api_v1_cameras__camera_id__analytics_counters__rule__reset_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/cameras/{camera_id}/analytics/live": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Live */
+        get: operations["live_api_v1_cameras__camera_id__analytics_live_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/cameras/{camera_id}/analytics/metadata": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Metadata */
+        get: operations["metadata_api_v1_cameras__camera_id__analytics_metadata_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/cameras/{camera_id}/analytics/events": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Events */
+        get: operations["events_api_v1_cameras__camera_id__analytics_events_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/analytics/bulk": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Bulk */
+        post: operations["bulk_api_v1_analytics_bulk_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -1048,6 +1236,241 @@ export interface components {
             role: string;
             /** Must Change Password */
             must_change_password: boolean;
+        };
+        /** AnalyticsEventOut */
+        AnalyticsEventOut: {
+            /** Utc Time */
+            utc_time: string;
+            /** Topic */
+            topic: string;
+            /** Operation */
+            operation: string;
+            /** Source */
+            source: {
+                [key: string]: string;
+            };
+            /** Data */
+            data: {
+                [key: string]: string;
+            };
+        };
+        /** AnalyticsModule */
+        "AnalyticsModule-Input": {
+            /** Token */
+            token: string;
+            /**
+             * Type
+             * @enum {string}
+             */
+            type: "cell_motion" | "object_detection" | "face_recognition" | "lpr";
+            /**
+             * Enabled
+             * @default true
+             */
+            enabled: boolean;
+            /**
+             * Sensitivity
+             * @default 50
+             */
+            sensitivity: number;
+            /** Classes */
+            classes?: ("Human" | "Face" | "Vehicle" | "Bike" | "Animal")[];
+        };
+        /** AnalyticsModule */
+        "AnalyticsModule-Output": {
+            /** Token */
+            token: string;
+            /**
+             * Type
+             * @enum {string}
+             */
+            type: "cell_motion" | "object_detection" | "face_recognition" | "lpr";
+            /**
+             * Enabled
+             * @default true
+             */
+            enabled: boolean;
+            /**
+             * Sensitivity
+             * @default 50
+             */
+            sensitivity: number;
+            /** Classes */
+            classes: ("Human" | "Face" | "Vehicle" | "Bike" | "Animal")[];
+        };
+        /** AnalyticsRule */
+        "AnalyticsRule-Input": {
+            /** Token */
+            token: string;
+            /**
+             * Type
+             * @enum {string}
+             */
+            type: "field" | "line" | "counting" | "loitering" | "region_motion" | "face" | "lpr";
+            /**
+             * Enabled
+             * @default true
+             */
+            enabled: boolean;
+            /** Classes */
+            classes?: ("Human" | "Face" | "Vehicle" | "Bike" | "Animal")[];
+            /** Polygon */
+            polygon?: [
+                number,
+                number
+            ][];
+            /** Line */
+            line?: [
+                number,
+                number
+            ][];
+            /**
+             * Direction
+             * @default Any
+             * @enum {string}
+             */
+            direction: "Any" | "Left" | "Right";
+            /**
+             * Time Threshold S
+             * @default 10
+             */
+            time_threshold_s: number;
+            /**
+             * Report Interval S
+             * @default 0
+             */
+            report_interval_s: number;
+            /**
+             * Min Likelihood
+             * @default 0
+             */
+            min_likelihood: number;
+        };
+        /** AnalyticsRule */
+        "AnalyticsRule-Output": {
+            /** Token */
+            token: string;
+            /**
+             * Type
+             * @enum {string}
+             */
+            type: "field" | "line" | "counting" | "loitering" | "region_motion" | "face" | "lpr";
+            /**
+             * Enabled
+             * @default true
+             */
+            enabled: boolean;
+            /** Classes */
+            classes: ("Human" | "Face" | "Vehicle" | "Bike" | "Animal")[];
+            /** Polygon */
+            polygon: [
+                number,
+                number
+            ][];
+            /** Line */
+            line: [
+                number,
+                number
+            ][];
+            /**
+             * Direction
+             * @default Any
+             * @enum {string}
+             */
+            direction: "Any" | "Left" | "Right";
+            /**
+             * Time Threshold S
+             * @default 10
+             */
+            time_threshold_s: number;
+            /**
+             * Report Interval S
+             * @default 0
+             */
+            report_interval_s: number;
+            /**
+             * Min Likelihood
+             * @default 0
+             */
+            min_likelihood: number;
+        };
+        /** AnalyticsState */
+        "AnalyticsState-Input": {
+            /**
+             * Enabled
+             * @default false
+             */
+            enabled: boolean;
+            /**
+             * Dialect
+             * @default onvif
+             * @constant
+             */
+            dialect: "onvif";
+            /**
+             * Va Name
+             * @default VideoAnalyticsConfig_1
+             */
+            va_name: string;
+            /** Modules */
+            modules?: components["schemas"]["AnalyticsModule-Input"][];
+            /** Rules */
+            rules?: components["schemas"]["AnalyticsRule-Input"][];
+            metadata?: components["schemas"]["MetadataSettings-Input"];
+            scenario?: components["schemas"]["ScenarioSettings-Input"];
+            /**
+             * Motion From Objects
+             * @default true
+             */
+            motion_from_objects: boolean;
+            /**
+             * Draw Objects
+             * @default false
+             */
+            draw_objects: boolean;
+            /** Faces */
+            faces?: components["schemas"]["FaceEntry-Input"][];
+            /** Plates */
+            plates?: components["schemas"]["PlateEntry-Input"][];
+        };
+        /** AnalyticsState */
+        "AnalyticsState-Output": {
+            /**
+             * Enabled
+             * @default false
+             */
+            enabled: boolean;
+            /**
+             * Dialect
+             * @default onvif
+             * @constant
+             */
+            dialect: "onvif";
+            /**
+             * Va Name
+             * @default VideoAnalyticsConfig_1
+             */
+            va_name: string;
+            /** Modules */
+            modules: components["schemas"]["AnalyticsModule-Output"][];
+            /** Rules */
+            rules: components["schemas"]["AnalyticsRule-Output"][];
+            metadata: components["schemas"]["MetadataSettings-Output"];
+            scenario: components["schemas"]["ScenarioSettings-Output"];
+            /**
+             * Motion From Objects
+             * @default true
+             */
+            motion_from_objects: boolean;
+            /**
+             * Draw Objects
+             * @default false
+             */
+            draw_objects: boolean;
+            /** Faces */
+            faces: components["schemas"]["FaceEntry-Output"][];
+            /** Plates */
+            plates: components["schemas"]["PlateEntry-Output"][];
         };
         /** BrowseOut */
         BrowseOut: {
@@ -1071,6 +1494,22 @@ export interface components {
             params?: {
                 [key: string]: unknown;
             };
+        };
+        /** BulkAnalyticsIn */
+        BulkAnalyticsIn: {
+            /** Ids */
+            ids: number[];
+            /** Enable */
+            enable?: ("ai" | "face" | "lpr") | null;
+            /**
+             * Disable
+             * @default false
+             */
+            disable: boolean;
+            /** Scenario */
+            scenario?: string | null;
+            /** Density */
+            density?: number | null;
         };
         /** BulkCreate */
         BulkCreate: {
@@ -1235,6 +1674,16 @@ export interface components {
             subscriptions: number;
             /** Has Ptz */
             has_ptz: boolean;
+            /**
+             * Has Analytics
+             * @default false
+             */
+            has_analytics: boolean;
+            /**
+             * Analytics Enabled
+             * @default false
+             */
+            analytics_enabled: boolean;
             identity: components["schemas"]["Identity"];
         };
         /** CameraPatch */
@@ -1282,6 +1731,7 @@ export interface components {
             motion: components["schemas"]["MotionConfig"];
             security: components["schemas"]["SecurityState"];
             capabilities: components["schemas"]["Capabilities"];
+            analytics: components["schemas"]["AnalyticsState-Output"];
         };
         /** CameraStats */
         CameraStats: {
@@ -1358,6 +1808,11 @@ export interface components {
              */
             has_ptz: boolean;
             /**
+             * Has Analytics
+             * @default false
+             */
+            has_analytics: boolean;
+            /**
              * Has Audio
              * @default false
              */
@@ -1376,6 +1831,19 @@ export interface components {
             stream_options: {
                 [key: string]: components["schemas"]["StreamOptions"];
             };
+        };
+        /** CatalogOut */
+        CatalogOut: {
+            /** Classes */
+            classes: string[];
+            /** Rule Types */
+            rule_types: components["schemas"]["NamedItem"][];
+            /** Module Types */
+            module_types: components["schemas"]["NamedItem"][];
+            /** Scenarios */
+            scenarios: components["schemas"]["NamedItem"][];
+            /** Spawn Paths */
+            spawn_paths: string[];
         };
         /** ChangePasswordIn */
         ChangePasswordIn: {
@@ -1418,6 +1886,15 @@ export interface components {
              */
             active: boolean;
         };
+        /** EnableIn */
+        EnableIn: {
+            /**
+             * Kind
+             * @default ai
+             * @enum {string}
+             */
+            kind: "ai" | "face" | "lpr";
+        };
         /** EventOut */
         EventOut: {
             /** Id */
@@ -1455,6 +1932,32 @@ export interface components {
             data: {
                 [key: string]: unknown;
             };
+        };
+        /** FaceEntry */
+        "FaceEntry-Input": {
+            /** Id */
+            id: string;
+            /** Name */
+            name: string;
+            /**
+             * List
+             * @default allow
+             * @enum {string}
+             */
+            list: "allow" | "block";
+        };
+        /** FaceEntry */
+        "FaceEntry-Output": {
+            /** Id */
+            id: string;
+            /** Name */
+            name: string;
+            /**
+             * List
+             * @default allow
+             * @enum {string}
+             */
+            list: "allow" | "block";
         };
         /** FarmStats */
         FarmStats: {
@@ -1827,6 +2330,58 @@ export interface components {
              */
             progress: number;
         };
+        /** LiveObject */
+        LiveObject: {
+            /** Id */
+            id: number;
+            /** Cls */
+            cls: string;
+            /** Box */
+            box: number[];
+            /** Likelihood */
+            likelihood: number;
+            /** Visible */
+            visible: boolean;
+            /** Ghost */
+            ghost: boolean;
+            /** Parent */
+            parent: number | null;
+            /** Attrs */
+            attrs: {
+                [key: string]: unknown;
+            };
+        };
+        /** LiveOut */
+        LiveOut: {
+            /** Camera Id */
+            camera_id: number;
+            /** Running */
+            running: boolean;
+            /** Objects */
+            objects: components["schemas"]["LiveObject"][];
+            /** Counters */
+            counters: {
+                [key: string]: {
+                    [key: string]: number;
+                };
+            };
+            /** Last Event */
+            last_event: {
+                [key: string]: string;
+            };
+            /** Readers */
+            readers: number;
+            /** Muxers */
+            muxers: {
+                [key: string]: {
+                    [key: string]: unknown;
+                };
+            };
+            /** Frames */
+            frames: number;
+            /** Bytes */
+            bytes: number;
+        };
         /** LogOut */
         LogOut: {
             /** Lines */
@@ -1883,6 +2438,107 @@ export interface components {
             vec_token: string | null;
             /** Ptz Token */
             ptz_token: string | null;
+            /** Va Token */
+            va_token: string | null;
+            /** Meta Token */
+            meta_token: string | null;
+        };
+        /** MetadataDoc */
+        MetadataDoc: {
+            /** Utc Time */
+            utc_time: string;
+            /** Xml */
+            xml: string;
+        };
+        /** MetadataSettings */
+        "MetadataSettings-Input": {
+            /**
+             * Name
+             * @default MetadataConfig_1
+             */
+            name: string;
+            /**
+             * Fps
+             * @default 10
+             */
+            fps: number;
+            /**
+             * Analytics
+             * @default true
+             */
+            analytics: boolean;
+            /**
+             * Events
+             * @default true
+             */
+            events: boolean;
+            /**
+             * Ptz Status
+             * @default false
+             */
+            ptz_status: boolean;
+            /**
+             * Image Mode
+             * @default none
+             * @enum {string}
+             */
+            image_mode: "none" | "ref" | "inline";
+            /**
+             * Class Schema
+             * @default type
+             * @enum {string}
+             */
+            class_schema: "type" | "candidate";
+            /**
+             * Session Timeout S
+             * @default 60
+             */
+            session_timeout_s: number;
+        };
+        /** MetadataSettings */
+        "MetadataSettings-Output": {
+            /**
+             * Name
+             * @default MetadataConfig_1
+             */
+            name: string;
+            /**
+             * Fps
+             * @default 10
+             */
+            fps: number;
+            /**
+             * Analytics
+             * @default true
+             */
+            analytics: boolean;
+            /**
+             * Events
+             * @default true
+             */
+            events: boolean;
+            /**
+             * Ptz Status
+             * @default false
+             */
+            ptz_status: boolean;
+            /**
+             * Image Mode
+             * @default none
+             * @enum {string}
+             */
+            image_mode: "none" | "ref" | "inline";
+            /**
+             * Class Schema
+             * @default type
+             * @enum {string}
+             */
+            class_schema: "type" | "candidate";
+            /**
+             * Session Timeout S
+             * @default 60
+             */
+            session_timeout_s: number;
         };
         /** MotionConfig */
         MotionConfig: {
@@ -1898,6 +2554,33 @@ export interface components {
             sensitivity: number;
             /** Area */
             area: number[][];
+        };
+        /** NamedItem */
+        NamedItem: {
+            /** Key */
+            key: string;
+            /** Label */
+            label: string;
+            /**
+             * Desc
+             * @default
+             */
+            desc: string;
+            /**
+             * Onvif Type
+             * @default
+             */
+            onvif_type: string;
+            /**
+             * Geometry
+             * @default
+             */
+            geometry: string;
+            /**
+             * Classes
+             * @default []
+             */
+            classes: string[];
         };
         /** NetworkState */
         NetworkState: {
@@ -2057,6 +2740,48 @@ export interface components {
              * @default
              */
             label: string;
+        };
+        /** PlateEntry */
+        "PlateEntry-Input": {
+            /** Plate */
+            plate: string;
+            /**
+             * Country
+             * @default IN
+             */
+            country: string;
+            /**
+             * Owner
+             * @default
+             */
+            owner: string;
+            /**
+             * List
+             * @default allow
+             * @enum {string}
+             */
+            list: "allow" | "block";
+        };
+        /** PlateEntry */
+        "PlateEntry-Output": {
+            /** Plate */
+            plate: string;
+            /**
+             * Country
+             * @default IN
+             */
+            country: string;
+            /**
+             * Owner
+             * @default
+             */
+            owner: string;
+            /**
+             * List
+             * @default allow
+             * @enum {string}
+             */
+            list: "allow" | "block";
         };
         /** ProbeAudio */
         ProbeAudio: {
@@ -2245,6 +2970,11 @@ export interface components {
              */
             active: boolean;
         };
+        /** ResultsCountOut */
+        ResultsCountOut: {
+            /** Updated */
+            updated: number;
+        };
         /**
          * ResultsOut
          * @description Per-camera results of a bulk operation: {camera_id: "ok" | error message}.
@@ -2269,6 +2999,70 @@ export interface components {
             transport: string | null;
             /** Bytessent */
             bytesSent: number | null;
+        };
+        /** ScenarioSettings */
+        "ScenarioSettings-Input": {
+            /** Key */
+            key?: string | null;
+            /**
+             * Density
+             * @default 1
+             */
+            density: number;
+            /**
+             * Speed
+             * @default 1
+             */
+            speed: number;
+            /** Seed */
+            seed?: number | null;
+            /**
+             * Likelihood Min
+             * @default 0.75
+             */
+            likelihood_min: number;
+            /**
+             * Likelihood Max
+             * @default 0.98
+             */
+            likelihood_max: number;
+            /**
+             * False Positive Rate
+             * @default 0
+             */
+            false_positive_rate: number;
+        };
+        /** ScenarioSettings */
+        "ScenarioSettings-Output": {
+            /** Key */
+            key: string | null;
+            /**
+             * Density
+             * @default 1
+             */
+            density: number;
+            /**
+             * Speed
+             * @default 1
+             */
+            speed: number;
+            /** Seed */
+            seed: number | null;
+            /**
+             * Likelihood Min
+             * @default 0.75
+             */
+            likelihood_min: number;
+            /**
+             * Likelihood Max
+             * @default 0.98
+             */
+            likelihood_max: number;
+            /**
+             * False Positive Rate
+             * @default 0
+             */
+            false_positive_rate: number;
         };
         /** ScheduleIn */
         ScheduleIn: {
@@ -2425,6 +3219,42 @@ export interface components {
              */
             loop: boolean;
         };
+        /** SpawnIn */
+        SpawnIn: {
+            /**
+             * Cls
+             * @default Human
+             * @enum {string}
+             */
+            cls: "Human" | "Face" | "Vehicle" | "Bike" | "Animal";
+            /**
+             * Path
+             * @description walk | drive | cross_line | enter_zone | loiter | gate | park | approach
+             * @default walk
+             */
+            path: string;
+            /** Rule */
+            rule?: string | null;
+            /** Attrs */
+            attrs?: {
+                [key: string]: unknown;
+            } | null;
+            /** Waypoints */
+            waypoints?: [
+                number,
+                number
+            ][] | null;
+            /**
+             * Count
+             * @default 1
+             */
+            count: number;
+        };
+        /** SpawnOut */
+        SpawnOut: {
+            /** Ids */
+            ids: number[];
+        };
         /** StatsOut */
         StatsOut: {
             farm: components["schemas"]["FarmStats"];
@@ -2539,6 +3369,8 @@ export interface components {
             inputs: number;
             /** Relays */
             relays: number;
+            /** Analytics */
+            analytics: string | null;
         };
         /** TimeState */
         TimeState: {
@@ -5110,6 +5942,397 @@ export interface operations {
                 };
                 content: {
                     "application/json": string[];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    catalog_api_v1_analytics_catalog_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CatalogOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    get_analytics_api_v1_cameras__camera_id__analytics_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                camera_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AnalyticsState-Output"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    put_analytics_api_v1_cameras__camera_id__analytics_put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                camera_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AnalyticsState-Input"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AnalyticsState-Output"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    enable_api_v1_cameras__camera_id__analytics_enable_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                camera_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["EnableIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AnalyticsState-Output"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    disable_api_v1_cameras__camera_id__analytics_disable_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                camera_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AnalyticsState-Output"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    spawn_api_v1_cameras__camera_id__analytics_spawn_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                camera_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SpawnIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SpawnOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    clear_api_v1_cameras__camera_id__analytics_clear_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                camera_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OkOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    reset_counter_api_v1_cameras__camera_id__analytics_counters__rule__reset_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                camera_id: number;
+                rule: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OkOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    live_api_v1_cameras__camera_id__analytics_live_get: {
+        parameters: {
+            query?: {
+                watch?: boolean;
+            };
+            header?: never;
+            path: {
+                camera_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LiveOut"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    metadata_api_v1_cameras__camera_id__analytics_metadata_get: {
+        parameters: {
+            query?: {
+                limit?: number;
+            };
+            header?: never;
+            path: {
+                camera_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MetadataDoc"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    events_api_v1_cameras__camera_id__analytics_events_get: {
+        parameters: {
+            query?: {
+                limit?: number;
+            };
+            header?: never;
+            path: {
+                camera_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AnalyticsEventOut"][];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    bulk_api_v1_analytics_bulk_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["BulkAnalyticsIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ResultsCountOut"];
                 };
             };
             /** @description Validation Error */

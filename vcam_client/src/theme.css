@@ -74,6 +74,15 @@
   --radius: 0.625rem;
   --font-sans-family: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
   --font-mono-family: "Geist Mono Variable", ui-monospace, "Cascadia Mono", Consolas, monospace;
+
+  /* analytics overlay: object classes and rule zones/lines */
+  --ai-human: #a3be8c;
+  --ai-vehicle: #d08770;
+  --ai-face: #88c0d0;
+  --ai-bike: #ebcb8b;
+  --ai-animal: #b48ead;
+  --ai-rule: #bf616a;
+  --ai-rule-line: #ebcb8b;
 }
 
 /* ---- Midnight: deeper dark for control rooms with dimmed lights. ---- */
@@ -131,6 +140,15 @@
   --radius: 0.625rem;
   --font-sans-family: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
   --font-mono-family: "Geist Mono Variable", ui-monospace, "Cascadia Mono", Consolas, monospace;
+
+  /* analytics overlay: object classes and rule zones/lines */
+  --ai-human: #98c379;
+  --ai-vehicle: #e28b5d;
+  --ai-face: #56b6c2;
+  --ai-bike: #e5c07b;
+  --ai-animal: #c678dd;
+  --ai-rule: #e06c75;
+  --ai-rule-line: #e5c07b;
 }
 
 /* ---- Daylight: light theme for bright offices and screenshots. ---- */
@@ -188,4 +206,13 @@
   --radius: 0.625rem;
   --font-sans-family: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
   --font-mono-family: "Geist Mono Variable", ui-monospace, "Cascadia Mono", Consolas, monospace;
+
+  /* analytics overlay: object classes and rule zones/lines */
+  --ai-human: #3f8f3a;
+  --ai-vehicle: #c0662f;
+  --ai-face: #1f7a8c;
+  --ai-bike: #a87b00;
+  --ai-animal: #8a5aa3;
+  --ai-rule: #c0392b;
+  --ai-rule-line: #a87b00;
 }

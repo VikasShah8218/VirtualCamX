@@ -7,7 +7,11 @@ import { keepPreviousData, useMutation, useQuery, useQueryClient, type QueryKey 
 import { toast } from "sonner"
 import { api, requestJson, unwrap } from "./client"
 import type {
+  AnalyticsLive,
+  AnalyticsState,
+  AnalyticsStateIn,
   BulkAction,
+  BulkAnalyticsIn,
   BulkCreate,
   BulkSourceIn,
   Camera,
@@ -17,6 +21,7 @@ import type {
   FaultIn,
   ScheduleIn,
   SourceSpec,
+  SpawnIn,
   TriggerIn,
 } from "./types"
 
@@ -45,6 +50,11 @@ export const qk = {
   nics: ["nics"] as const,
   admins: ["admins"] as const,
   me: ["me"] as const,
+  analyticsCatalog: ["analytics", "catalog"] as const,
+  analytics: (id: number) => ["cameras", id, "analytics"] as const,
+  analyticsLive: (id: number) => ["cameras", id, "analytics", "live"] as const,
+  analyticsEvents: (id: number) => ["cameras", id, "analytics", "events"] as const,
+  metadataDocs: (id: number) => ["cameras", id, "analytics", "metadata"] as const,
 }
 
 /** Mutation with the house rules: toast on success/error and invalidate related queries. */
@@ -441,3 +451,84 @@ export const ptzApi = {
 }
 
 export const useMe = () => useQuery({ queryKey: qk.me, queryFn: () => unwrap(api.GET("/api/v1/auth/me")) as Promise<{ username: string }>, staleTime: Infinity })
+
+// ============================================================ analytics (Profile M simulation)
+
+const cam = (id: number) => ({ params: { path: { camera_id: id } } })
+
+export const useAnalyticsCatalog = () =>
+  useQuery({ queryKey: qk.analyticsCatalog, queryFn: () => unwrap(api.GET("/api/v1/analytics/catalog")), staleTime: Infinity })
+
+export const useAnalytics = (id: number, enabled = true) =>
+  useQuery({
+    queryKey: qk.analytics(id),
+    queryFn: async () => (await unwrap(api.GET("/api/v1/cameras/{camera_id}/analytics", cam(id)))) as unknown as AnalyticsState,
+    enabled,
+  })
+
+/** Live objects + counters. Polled (1 s) and also kept fresh by `analytics.frame` WebSocket pushes (5/s). */
+export const useAnalyticsLive = (id: number, enabled = true) =>
+  useQuery({
+    queryKey: qk.analyticsLive(id),
+    queryFn: () => unwrap(api.GET("/api/v1/cameras/{camera_id}/analytics/live", { params: { path: { camera_id: id }, query: { watch: true } } })) as Promise<AnalyticsLive>,
+    refetchInterval: 5_000,
+    enabled,
+  })
+
+export const useAnalyticsEvents = (id: number, enabled = true) =>
+  useQuery({
+    queryKey: qk.analyticsEvents(id),
+    queryFn: () => unwrap(api.GET("/api/v1/cameras/{camera_id}/analytics/events", cam(id))),
+    refetchInterval: 2_000,
+    enabled,
+  })
+
+export const useMetadataDocs = (id: number, enabled = true) =>
+  useQuery({
+    queryKey: qk.metadataDocs(id),
+    queryFn: () => unwrap(api.GET("/api/v1/cameras/{camera_id}/analytics/metadata", { params: { path: { camera_id: id }, query: { limit: 3 } } })),
+    refetchInterval: 2_000,
+    enabled,
+  })
+
+export const usePutAnalytics = (id: number) =>
+  useAction((body: AnalyticsStateIn) => unwrap(api.PUT("/api/v1/cameras/{camera_id}/analytics", { ...cam(id), body })), {
+    success: "Analytics saved",
+    invalidate: () => [qk.analytics(id), qk.camera(id)],
+  })
+
+export const useEnableAnalytics = (id: number) =>
+  useAction((kind: "ai" | "face" | "lpr") => unwrap(api.POST("/api/v1/cameras/{camera_id}/analytics/enable", { ...cam(id), body: { kind } })), {
+    success: "Analytics enabled: the camera is now an AI camera (Profile M)",
+    invalidate: () => [qk.analytics(id), qk.camera(id), qk.state(id)],
+  })
+
+export const useDisableAnalytics = (id: number) =>
+  useAction(() => unwrap(api.POST("/api/v1/cameras/{camera_id}/analytics/disable", cam(id))), {
+    success: "Analytics disabled",
+    invalidate: () => [qk.analytics(id), qk.camera(id)],
+  })
+
+export const useSpawn = (id: number) =>
+  useAction((body: SpawnIn) => unwrap(api.POST("/api/v1/cameras/{camera_id}/analytics/spawn", { ...cam(id), body })), {
+    success: (r, a) => (r.ids.length ? `${a.cls} spawned (id ${r.ids.join(", ")})` : "Scene is full"),
+    invalidate: () => [qk.analyticsLive(id)],
+  })
+
+export const useClearScene = (id: number) =>
+  useAction(() => unwrap(api.POST("/api/v1/cameras/{camera_id}/analytics/clear", cam(id))), {
+    success: "Scene cleared",
+    invalidate: () => [qk.analyticsLive(id)],
+  })
+
+export const useResetCounter = (id: number) =>
+  useAction((rule: string) => unwrap(api.POST("/api/v1/cameras/{camera_id}/analytics/counters/{rule}/reset", { params: { path: { camera_id: id, rule } } })), {
+    success: (_, rule) => `${rule} reset`,
+    invalidate: () => [qk.analyticsLive(id)],
+  })
+
+export const useBulkAnalytics = () =>
+  useAction((body: BulkAnalyticsIn) => unwrap(api.POST("/api/v1/analytics/bulk", { body })), {
+    success: (r) => `Analytics updated on ${r.updated} camera(s)`,
+    invalidate: () => [qk.cameras],
+  })

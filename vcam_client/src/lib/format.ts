@@ -60,12 +60,19 @@ export function topicLabel(topic: string): string {
     "Device/Trigger/DigitalInput": "Digital input",
     "Device/Trigger/Relay": "Relay",
     "VideoSource/SignalLoss": "Video loss",
+    "RuleEngine/FieldDetector/ObjectsInside": "Intrusion",
+    "RuleEngine/LineDetector/Crossed": "Line crossing",
+    "RuleEngine/CountAggregation/Counter": "Counter",
+    "RuleEngine/LoiteringDetector/ObjectIsLoitering": "Loitering",
+    "RuleEngine/MotionRegionDetector/Motion": "Region motion",
+    "RuleEngine/Recognition/Face": "Face recognized",
+    "RuleEngine/Recognition/LicensePlate": "License plate",
   }
   return map[t] ?? t
 }
 
 /** The boolean-ish value of an ONVIF event message: State / IsMotion / LogicalState. */
 export function eventActive(data: Record<string, unknown>): boolean {
-  const v = String(data.State ?? data.IsMotion ?? data.LogicalState ?? "")
+  const v = String(data.State ?? data.IsMotion ?? data.LogicalState ?? data.IsInside ?? data.IsLoitering ?? "")
   return v === "true" || v === "active"
 }

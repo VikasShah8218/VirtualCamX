@@ -97,4 +97,4 @@ def is_allowed(level: str, access: Access) -> bool:
 
 def load_handlers() -> None:
     """Import all handler modules so their decorators register operations."""
-    from app.onvif.handlers import deviceio, device, events, imaging, media, media2, ptz  # noqa: F401
+    from app.onvif.handlers import analytics, deviceio, device, events, imaging, media, media2, ptz  # noqa: F401

@@ -2,13 +2,13 @@
  * Manager WebSocket (/api/v1/ws): pushes from vcam_server update the React Query cache directly,
  * so status badges, stats and events change without polling.
  *
- * Topics: camera.status, camera.state, camera.stats, event, fault, inspector, media.job
+ * Topics: camera.status, camera.state, camera.stats, event, fault, inspector, media.job, analytics.frame
  */
 import type { QueryClient } from "@tanstack/react-query"
 import { useEffect, useSyncExternalStore } from "react"
 import { wsUrl } from "@/api/client"
 import { qk } from "@/api/queries"
-import type { Camera, CameraStats, FarmStats } from "@/api/types"
+import type { AnalyticsLive, Camera, CameraStats, FarmStats } from "@/api/types"
 import { useAuth } from "@/lib/auth/useAuth"
 
 // ---------------------------------------------------------------- tiny external stores
@@ -116,6 +116,10 @@ function handle(qc: QueryClient, topic: string, data: Record<string, unknown>) {
       break
     case "media.job":
       qc.invalidateQueries({ queryKey: qk.jobs })
+      break
+    case "analytics.frame":
+      // pushed ~5/s only while someone watches the camera's Analytics tab (GET .../analytics/live)
+      qc.setQueryData<AnalyticsLive>(qk.analyticsLive(id), data as unknown as AnalyticsLive)
       break
     // "inspector": the Inspector page polls while "Follow" is on (cheaper than refetching per message)
   }

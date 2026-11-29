@@ -163,10 +163,15 @@ class StreamWorker:
             self.status = WorkerStatus.RUNNING
             self._live_sent = self.spec.live
             self._zmq = ZmqControl(self.spec.zmq_port) if self.spec.zmq_port else None
+            if self._zmq and self.spec.ai_boxes:
+                from app.analytics.overlay import BoxOverlay
+
+                self.rt.analytics.draw = BoxOverlay(self._zmq, self.spec.native_w, self.spec.native_h, self.spec.ai_boxes)
             stderr_task = asyncio.ensure_future(self._read_stderr(self.proc))
             logger.info("[%s] FFmpeg started (pid %s, %s, %s)", self.rt.name, self.proc.pid, self.spec.mode, self.spec.input.kind)
 
             exited = await self._run_until_exit_or_restart()
+            self.rt.analytics.draw = None
             await self._kill()
             stderr_task.cancel()
             if self._zmq:

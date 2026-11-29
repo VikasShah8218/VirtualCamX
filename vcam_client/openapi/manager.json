@@ -3312,6 +3312,573 @@
      }
     }
    }
+  },
+  "/api/v1/analytics/catalog": {
+   "get": {
+    "tags": [
+     "analytics"
+    ],
+    "summary": "Catalog",
+    "operationId": "catalog_api_v1_analytics_catalog_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/CatalogOut"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/cameras/{camera_id}/analytics": {
+   "get": {
+    "tags": [
+     "analytics"
+    ],
+    "summary": "Get Analytics",
+    "operationId": "get_analytics_api_v1_cameras__camera_id__analytics_get",
+    "parameters": [
+     {
+      "name": "camera_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "integer",
+       "title": "Camera Id"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/AnalyticsState-Output"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   },
+   "put": {
+    "tags": [
+     "analytics"
+    ],
+    "summary": "Put Analytics",
+    "operationId": "put_analytics_api_v1_cameras__camera_id__analytics_put",
+    "parameters": [
+     {
+      "name": "camera_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "integer",
+       "title": "Camera Id"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/AnalyticsState-Input"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/AnalyticsState-Output"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/cameras/{camera_id}/analytics/enable": {
+   "post": {
+    "tags": [
+     "analytics"
+    ],
+    "summary": "Enable",
+    "operationId": "enable_api_v1_cameras__camera_id__analytics_enable_post",
+    "parameters": [
+     {
+      "name": "camera_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "integer",
+       "title": "Camera Id"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/EnableIn"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/AnalyticsState-Output"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/cameras/{camera_id}/analytics/disable": {
+   "post": {
+    "tags": [
+     "analytics"
+    ],
+    "summary": "Disable",
+    "operationId": "disable_api_v1_cameras__camera_id__analytics_disable_post",
+    "parameters": [
+     {
+      "name": "camera_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "integer",
+       "title": "Camera Id"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/AnalyticsState-Output"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/cameras/{camera_id}/analytics/spawn": {
+   "post": {
+    "tags": [
+     "analytics"
+    ],
+    "summary": "Spawn",
+    "operationId": "spawn_api_v1_cameras__camera_id__analytics_spawn_post",
+    "parameters": [
+     {
+      "name": "camera_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "integer",
+       "title": "Camera Id"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/SpawnIn"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/SpawnOut"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/cameras/{camera_id}/analytics/clear": {
+   "post": {
+    "tags": [
+     "analytics"
+    ],
+    "summary": "Clear",
+    "operationId": "clear_api_v1_cameras__camera_id__analytics_clear_post",
+    "parameters": [
+     {
+      "name": "camera_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "integer",
+       "title": "Camera Id"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/OkOut"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/cameras/{camera_id}/analytics/counters/{rule}/reset": {
+   "post": {
+    "tags": [
+     "analytics"
+    ],
+    "summary": "Reset Counter",
+    "operationId": "reset_counter_api_v1_cameras__camera_id__analytics_counters__rule__reset_post",
+    "parameters": [
+     {
+      "name": "camera_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "integer",
+       "title": "Camera Id"
+      }
+     },
+     {
+      "name": "rule",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Rule"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/OkOut"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/cameras/{camera_id}/analytics/live": {
+   "get": {
+    "tags": [
+     "analytics"
+    ],
+    "summary": "Live",
+    "operationId": "live_api_v1_cameras__camera_id__analytics_live_get",
+    "parameters": [
+     {
+      "name": "camera_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "integer",
+       "title": "Camera Id"
+      }
+     },
+     {
+      "name": "watch",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "boolean",
+       "default": true,
+       "title": "Watch"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/LiveOut"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/cameras/{camera_id}/analytics/metadata": {
+   "get": {
+    "tags": [
+     "analytics"
+    ],
+    "summary": "Metadata",
+    "operationId": "metadata_api_v1_cameras__camera_id__analytics_metadata_get",
+    "parameters": [
+     {
+      "name": "camera_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "integer",
+       "title": "Camera Id"
+      }
+     },
+     {
+      "name": "limit",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "default": 5,
+       "title": "Limit"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "$ref": "#/components/schemas/MetadataDoc"
+         },
+         "title": "Response Metadata Api V1 Cameras  Camera Id  Analytics Metadata Get"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/cameras/{camera_id}/analytics/events": {
+   "get": {
+    "tags": [
+     "analytics"
+    ],
+    "summary": "Events",
+    "operationId": "events_api_v1_cameras__camera_id__analytics_events_get",
+    "parameters": [
+     {
+      "name": "camera_id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "integer",
+       "title": "Camera Id"
+      }
+     },
+     {
+      "name": "limit",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "default": 50,
+       "title": "Limit"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "array",
+         "items": {
+          "$ref": "#/components/schemas/AnalyticsEventOut"
+         },
+         "title": "Response Events Api V1 Cameras  Camera Id  Analytics Events Get"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/v1/analytics/bulk": {
+   "post": {
+    "tags": [
+     "analytics"
+    ],
+    "summary": "Bulk",
+    "operationId": "bulk_api_v1_analytics_bulk_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/BulkAnalyticsIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ResultsCountOut"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
   }
  },
  "components": {
@@ -3365,6 +3932,507 @@
      "must_change_password"
     ],
     "title": "AdminUserOut"
+   },
+   "AnalyticsEventOut": {
+    "properties": {
+     "utc_time": {
+      "type": "string",
+      "title": "Utc Time"
+     },
+     "topic": {
+      "type": "string",
+      "title": "Topic"
+     },
+     "operation": {
+      "type": "string",
+      "title": "Operation"
+     },
+     "source": {
+      "additionalProperties": {
+       "type": "string"
+      },
+      "type": "object",
+      "title": "Source"
+     },
+     "data": {
+      "additionalProperties": {
+       "type": "string"
+      },
+      "type": "object",
+      "title": "Data"
+     }
+    },
+    "type": "object",
+    "required": [
+     "utc_time",
+     "topic",
+     "operation",
+     "source",
+     "data"
+    ],
+    "title": "AnalyticsEventOut"
+   },
+   "AnalyticsModule-Input": {
+    "properties": {
+     "token": {
+      "type": "string",
+      "title": "Token"
+     },
+     "type": {
+      "type": "string",
+      "enum": [
+       "cell_motion",
+       "object_detection",
+       "face_recognition",
+       "lpr"
+      ],
+      "title": "Type"
+     },
+     "enabled": {
+      "type": "boolean",
+      "title": "Enabled",
+      "default": true
+     },
+     "sensitivity": {
+      "type": "integer",
+      "title": "Sensitivity",
+      "default": 50
+     },
+     "classes": {
+      "items": {
+       "type": "string",
+       "enum": [
+        "Human",
+        "Face",
+        "Vehicle",
+        "Bike",
+        "Animal"
+       ]
+      },
+      "type": "array",
+      "title": "Classes"
+     }
+    },
+    "type": "object",
+    "required": [
+     "token",
+     "type"
+    ],
+    "title": "AnalyticsModule"
+   },
+   "AnalyticsModule-Output": {
+    "properties": {
+     "token": {
+      "type": "string",
+      "title": "Token"
+     },
+     "type": {
+      "type": "string",
+      "enum": [
+       "cell_motion",
+       "object_detection",
+       "face_recognition",
+       "lpr"
+      ],
+      "title": "Type"
+     },
+     "enabled": {
+      "type": "boolean",
+      "title": "Enabled",
+      "default": true
+     },
+     "sensitivity": {
+      "type": "integer",
+      "title": "Sensitivity",
+      "default": 50
+     },
+     "classes": {
+      "items": {
+       "type": "string",
+       "enum": [
+        "Human",
+        "Face",
+        "Vehicle",
+        "Bike",
+        "Animal"
+       ]
+      },
+      "type": "array",
+      "title": "Classes"
+     }
+    },
+    "type": "object",
+    "required": [
+     "token",
+     "type",
+     "enabled",
+     "sensitivity",
+     "classes"
+    ],
+    "title": "AnalyticsModule"
+   },
+   "AnalyticsRule-Input": {
+    "properties": {
+     "token": {
+      "type": "string",
+      "title": "Token"
+     },
+     "type": {
+      "type": "string",
+      "enum": [
+       "field",
+       "line",
+       "counting",
+       "loitering",
+       "region_motion",
+       "face",
+       "lpr"
+      ],
+      "title": "Type"
+     },
+     "enabled": {
+      "type": "boolean",
+      "title": "Enabled",
+      "default": true
+     },
+     "classes": {
+      "items": {
+       "type": "string",
+       "enum": [
+        "Human",
+        "Face",
+        "Vehicle",
+        "Bike",
+        "Animal"
+       ]
+      },
+      "type": "array",
+      "title": "Classes"
+     },
+     "polygon": {
+      "items": {
+       "prefixItems": [
+        {
+         "type": "number"
+        },
+        {
+         "type": "number"
+        }
+       ],
+       "type": "array",
+       "maxItems": 2,
+       "minItems": 2
+      },
+      "type": "array",
+      "title": "Polygon"
+     },
+     "line": {
+      "items": {
+       "prefixItems": [
+        {
+         "type": "number"
+        },
+        {
+         "type": "number"
+        }
+       ],
+       "type": "array",
+       "maxItems": 2,
+       "minItems": 2
+      },
+      "type": "array",
+      "title": "Line"
+     },
+     "direction": {
+      "type": "string",
+      "enum": [
+       "Any",
+       "Left",
+       "Right"
+      ],
+      "title": "Direction",
+      "default": "Any"
+     },
+     "time_threshold_s": {
+      "type": "number",
+      "title": "Time Threshold S",
+      "default": 10.0
+     },
+     "report_interval_s": {
+      "type": "number",
+      "title": "Report Interval S",
+      "default": 0.0
+     },
+     "min_likelihood": {
+      "type": "number",
+      "title": "Min Likelihood",
+      "default": 0.0
+     }
+    },
+    "type": "object",
+    "required": [
+     "token",
+     "type"
+    ],
+    "title": "AnalyticsRule"
+   },
+   "AnalyticsRule-Output": {
+    "properties": {
+     "token": {
+      "type": "string",
+      "title": "Token"
+     },
+     "type": {
+      "type": "string",
+      "enum": [
+       "field",
+       "line",
+       "counting",
+       "loitering",
+       "region_motion",
+       "face",
+       "lpr"
+      ],
+      "title": "Type"
+     },
+     "enabled": {
+      "type": "boolean",
+      "title": "Enabled",
+      "default": true
+     },
+     "classes": {
+      "items": {
+       "type": "string",
+       "enum": [
+        "Human",
+        "Face",
+        "Vehicle",
+        "Bike",
+        "Animal"
+       ]
+      },
+      "type": "array",
+      "title": "Classes"
+     },
+     "polygon": {
+      "items": {
+       "prefixItems": [
+        {
+         "type": "number"
+        },
+        {
+         "type": "number"
+        }
+       ],
+       "type": "array",
+       "maxItems": 2,
+       "minItems": 2
+      },
+      "type": "array",
+      "title": "Polygon"
+     },
+     "line": {
+      "items": {
+       "prefixItems": [
+        {
+         "type": "number"
+        },
+        {
+         "type": "number"
+        }
+       ],
+       "type": "array",
+       "maxItems": 2,
+       "minItems": 2
+      },
+      "type": "array",
+      "title": "Line"
+     },
+     "direction": {
+      "type": "string",
+      "enum": [
+       "Any",
+       "Left",
+       "Right"
+      ],
+      "title": "Direction",
+      "default": "Any"
+     },
+     "time_threshold_s": {
+      "type": "number",
+      "title": "Time Threshold S",
+      "default": 10.0
+     },
+     "report_interval_s": {
+      "type": "number",
+      "title": "Report Interval S",
+      "default": 0.0
+     },
+     "min_likelihood": {
+      "type": "number",
+      "title": "Min Likelihood",
+      "default": 0.0
+     }
+    },
+    "type": "object",
+    "required": [
+     "token",
+     "type",
+     "enabled",
+     "classes",
+     "polygon",
+     "line",
+     "direction",
+     "time_threshold_s",
+     "report_interval_s",
+     "min_likelihood"
+    ],
+    "title": "AnalyticsRule"
+   },
+   "AnalyticsState-Input": {
+    "properties": {
+     "enabled": {
+      "type": "boolean",
+      "title": "Enabled",
+      "default": false
+     },
+     "dialect": {
+      "type": "string",
+      "const": "onvif",
+      "title": "Dialect",
+      "default": "onvif"
+     },
+     "va_name": {
+      "type": "string",
+      "title": "Va Name",
+      "default": "VideoAnalyticsConfig_1"
+     },
+     "modules": {
+      "items": {
+       "$ref": "#/components/schemas/AnalyticsModule-Input"
+      },
+      "type": "array",
+      "title": "Modules"
+     },
+     "rules": {
+      "items": {
+       "$ref": "#/components/schemas/AnalyticsRule-Input"
+      },
+      "type": "array",
+      "title": "Rules"
+     },
+     "metadata": {
+      "$ref": "#/components/schemas/MetadataSettings-Input"
+     },
+     "scenario": {
+      "$ref": "#/components/schemas/ScenarioSettings-Input"
+     },
+     "motion_from_objects": {
+      "type": "boolean",
+      "title": "Motion From Objects",
+      "default": true
+     },
+     "draw_objects": {
+      "type": "boolean",
+      "title": "Draw Objects",
+      "default": false
+     },
+     "faces": {
+      "items": {
+       "$ref": "#/components/schemas/FaceEntry-Input"
+      },
+      "type": "array",
+      "title": "Faces"
+     },
+     "plates": {
+      "items": {
+       "$ref": "#/components/schemas/PlateEntry-Input"
+      },
+      "type": "array",
+      "title": "Plates"
+     }
+    },
+    "type": "object",
+    "title": "AnalyticsState"
+   },
+   "AnalyticsState-Output": {
+    "properties": {
+     "enabled": {
+      "type": "boolean",
+      "title": "Enabled",
+      "default": false
+     },
+     "dialect": {
+      "type": "string",
+      "const": "onvif",
+      "title": "Dialect",
+      "default": "onvif"
+     },
+     "va_name": {
+      "type": "string",
+      "title": "Va Name",
+      "default": "VideoAnalyticsConfig_1"
+     },
+     "modules": {
+      "items": {
+       "$ref": "#/components/schemas/AnalyticsModule-Output"
+      },
+      "type": "array",
+      "title": "Modules"
+     },
+     "rules": {
+      "items": {
+       "$ref": "#/components/schemas/AnalyticsRule-Output"
+      },
+      "type": "array",
+      "title": "Rules"
+     },
+     "metadata": {
+      "$ref": "#/components/schemas/MetadataSettings-Output"
+     },
+     "scenario": {
+      "$ref": "#/components/schemas/ScenarioSettings-Output"
+     },
+     "motion_from_objects": {
+      "type": "boolean",
+      "title": "Motion From Objects",
+      "default": true
+     },
+     "draw_objects": {
+      "type": "boolean",
+      "title": "Draw Objects",
+      "default": false
+     },
+     "faces": {
+      "items": {
+       "$ref": "#/components/schemas/FaceEntry-Output"
+      },
+      "type": "array",
+      "title": "Faces"
+     },
+     "plates": {
+      "items": {
+       "$ref": "#/components/schemas/PlateEntry-Output"
+      },
+      "type": "array",
+      "title": "Plates"
+     }
+    },
+    "type": "object",
+    "required": [
+     "enabled",
+     "dialect",
+     "va_name",
+     "modules",
+     "rules",
+     "metadata",
+     "scenario",
+     "motion_from_objects",
+     "draw_objects",
+     "faces",
+     "plates"
+    ],
+    "title": "AnalyticsState"
    },
    "BrowseOut": {
     "properties": {
@@ -3433,6 +4501,67 @@
      "action"
     ],
     "title": "BulkAction"
+   },
+   "BulkAnalyticsIn": {
+    "properties": {
+     "ids": {
+      "items": {
+       "type": "integer"
+      },
+      "type": "array",
+      "title": "Ids"
+     },
+     "enable": {
+      "anyOf": [
+       {
+        "type": "string",
+        "enum": [
+         "ai",
+         "face",
+         "lpr"
+        ]
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Enable"
+     },
+     "disable": {
+      "type": "boolean",
+      "title": "Disable",
+      "default": false
+     },
+     "scenario": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Scenario"
+     },
+     "density": {
+      "anyOf": [
+       {
+        "type": "number",
+        "maximum": 5.0,
+        "minimum": 0.1
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Density"
+     }
+    },
+    "type": "object",
+    "required": [
+     "ids"
+    ],
+    "title": "BulkAnalyticsIn"
    },
    "BulkCreate": {
     "properties": {
@@ -3920,6 +5049,16 @@
       "type": "boolean",
       "title": "Has Ptz"
      },
+     "has_analytics": {
+      "type": "boolean",
+      "title": "Has Analytics",
+      "default": false
+     },
+     "analytics_enabled": {
+      "type": "boolean",
+      "title": "Analytics Enabled",
+      "default": false
+     },
      "identity": {
       "$ref": "#/components/schemas/Identity"
      }
@@ -3945,6 +5084,8 @@
      "faults",
      "subscriptions",
      "has_ptz",
+     "has_analytics",
+     "analytics_enabled",
      "identity"
     ],
     "title": "CameraOut"
@@ -4078,6 +5219,9 @@
      },
      "capabilities": {
       "$ref": "#/components/schemas/Capabilities"
+     },
+     "analytics": {
+      "$ref": "#/components/schemas/AnalyticsState-Output"
      }
     },
     "type": "object",
@@ -4100,7 +5244,8 @@
      "io",
      "motion",
      "security",
-     "capabilities"
+     "capabilities",
+     "analytics"
     ],
     "title": "CameraState"
    },
@@ -4259,6 +5404,11 @@
       "title": "Has Ptz",
       "default": false
      },
+     "has_analytics": {
+      "type": "boolean",
+      "title": "Has Analytics",
+      "default": false
+     },
      "has_audio": {
       "type": "boolean",
       "title": "Has Audio",
@@ -4285,12 +5435,61 @@
     "type": "object",
     "required": [
      "has_ptz",
+     "has_analytics",
      "has_audio",
      "max_profiles",
      "max_osd",
      "stream_options"
     ],
     "title": "Capabilities"
+   },
+   "CatalogOut": {
+    "properties": {
+     "classes": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Classes"
+     },
+     "rule_types": {
+      "items": {
+       "$ref": "#/components/schemas/NamedItem"
+      },
+      "type": "array",
+      "title": "Rule Types"
+     },
+     "module_types": {
+      "items": {
+       "$ref": "#/components/schemas/NamedItem"
+      },
+      "type": "array",
+      "title": "Module Types"
+     },
+     "scenarios": {
+      "items": {
+       "$ref": "#/components/schemas/NamedItem"
+      },
+      "type": "array",
+      "title": "Scenarios"
+     },
+     "spawn_paths": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Spawn Paths"
+     }
+    },
+    "type": "object",
+    "required": [
+     "classes",
+     "rule_types",
+     "module_types",
+     "scenarios",
+     "spawn_paths"
+    ],
+    "title": "CatalogOut"
    },
    "ChangePasswordIn": {
     "properties": {
@@ -4417,6 +5616,22 @@
     ],
     "title": "DigitalInput"
    },
+   "EnableIn": {
+    "properties": {
+     "kind": {
+      "type": "string",
+      "enum": [
+       "ai",
+       "face",
+       "lpr"
+      ],
+      "title": "Kind",
+      "default": "ai"
+     }
+    },
+    "type": "object",
+    "title": "EnableIn"
+   },
    "EventOut": {
     "properties": {
      "id": {
@@ -4495,6 +5710,61 @@
      "data"
     ],
     "title": "EventStateOut"
+   },
+   "FaceEntry-Input": {
+    "properties": {
+     "id": {
+      "type": "string",
+      "title": "Id"
+     },
+     "name": {
+      "type": "string",
+      "title": "Name"
+     },
+     "list": {
+      "type": "string",
+      "enum": [
+       "allow",
+       "block"
+      ],
+      "title": "List",
+      "default": "allow"
+     }
+    },
+    "type": "object",
+    "required": [
+     "id",
+     "name"
+    ],
+    "title": "FaceEntry"
+   },
+   "FaceEntry-Output": {
+    "properties": {
+     "id": {
+      "type": "string",
+      "title": "Id"
+     },
+     "name": {
+      "type": "string",
+      "title": "Name"
+     },
+     "list": {
+      "type": "string",
+      "enum": [
+       "allow",
+       "block"
+      ],
+      "title": "List",
+      "default": "allow"
+     }
+    },
+    "type": "object",
+    "required": [
+     "id",
+     "name",
+     "list"
+    ],
+    "title": "FaceEntry"
    },
    "FarmStats": {
     "properties": {
@@ -5308,6 +6578,134 @@
     ],
     "title": "JobOut"
    },
+   "LiveObject": {
+    "properties": {
+     "id": {
+      "type": "integer",
+      "title": "Id"
+     },
+     "cls": {
+      "type": "string",
+      "title": "Cls"
+     },
+     "box": {
+      "items": {
+       "type": "number"
+      },
+      "type": "array",
+      "title": "Box"
+     },
+     "likelihood": {
+      "type": "number",
+      "title": "Likelihood"
+     },
+     "visible": {
+      "type": "boolean",
+      "title": "Visible"
+     },
+     "ghost": {
+      "type": "boolean",
+      "title": "Ghost"
+     },
+     "parent": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Parent"
+     },
+     "attrs": {
+      "additionalProperties": true,
+      "type": "object",
+      "title": "Attrs"
+     }
+    },
+    "type": "object",
+    "required": [
+     "id",
+     "cls",
+     "box",
+     "likelihood",
+     "visible",
+     "ghost",
+     "parent",
+     "attrs"
+    ],
+    "title": "LiveObject"
+   },
+   "LiveOut": {
+    "properties": {
+     "camera_id": {
+      "type": "integer",
+      "title": "Camera Id"
+     },
+     "running": {
+      "type": "boolean",
+      "title": "Running"
+     },
+     "objects": {
+      "items": {
+       "$ref": "#/components/schemas/LiveObject"
+      },
+      "type": "array",
+      "title": "Objects"
+     },
+     "counters": {
+      "additionalProperties": {
+       "additionalProperties": {
+        "type": "integer"
+       },
+       "type": "object"
+      },
+      "type": "object",
+      "title": "Counters"
+     },
+     "last_event": {
+      "additionalProperties": {
+       "type": "string"
+      },
+      "type": "object",
+      "title": "Last Event"
+     },
+     "readers": {
+      "type": "integer",
+      "title": "Readers"
+     },
+     "muxers": {
+      "additionalProperties": {
+       "additionalProperties": true,
+       "type": "object"
+      },
+      "type": "object",
+      "title": "Muxers"
+     },
+     "frames": {
+      "type": "integer",
+      "title": "Frames"
+     },
+     "bytes": {
+      "type": "integer",
+      "title": "Bytes"
+     }
+    },
+    "type": "object",
+    "required": [
+     "camera_id",
+     "running",
+     "objects",
+     "counters",
+     "last_event",
+     "readers",
+     "muxers",
+     "frames",
+     "bytes"
+    ],
+    "title": "LiveOut"
+   },
    "LogOut": {
     "properties": {
      "lines": {
@@ -5459,6 +6857,28 @@
        }
       ],
       "title": "Ptz Token"
+     },
+     "va_token": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Va Token"
+     },
+     "meta_token": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Meta Token"
      }
     },
     "type": "object",
@@ -5468,9 +6888,153 @@
      "fixed",
      "vsc_token",
      "vec_token",
-     "ptz_token"
+     "ptz_token",
+     "va_token",
+     "meta_token"
     ],
     "title": "MediaProfile"
+   },
+   "MetadataDoc": {
+    "properties": {
+     "utc_time": {
+      "type": "string",
+      "title": "Utc Time"
+     },
+     "xml": {
+      "type": "string",
+      "title": "Xml"
+     }
+    },
+    "type": "object",
+    "required": [
+     "utc_time",
+     "xml"
+    ],
+    "title": "MetadataDoc"
+   },
+   "MetadataSettings-Input": {
+    "properties": {
+     "name": {
+      "type": "string",
+      "title": "Name",
+      "default": "MetadataConfig_1"
+     },
+     "fps": {
+      "type": "integer",
+      "maximum": 25.0,
+      "minimum": 1.0,
+      "title": "Fps",
+      "default": 10
+     },
+     "analytics": {
+      "type": "boolean",
+      "title": "Analytics",
+      "default": true
+     },
+     "events": {
+      "type": "boolean",
+      "title": "Events",
+      "default": true
+     },
+     "ptz_status": {
+      "type": "boolean",
+      "title": "Ptz Status",
+      "default": false
+     },
+     "image_mode": {
+      "type": "string",
+      "enum": [
+       "none",
+       "ref",
+       "inline"
+      ],
+      "title": "Image Mode",
+      "default": "none"
+     },
+     "class_schema": {
+      "type": "string",
+      "enum": [
+       "type",
+       "candidate"
+      ],
+      "title": "Class Schema",
+      "default": "type"
+     },
+     "session_timeout_s": {
+      "type": "integer",
+      "title": "Session Timeout S",
+      "default": 60
+     }
+    },
+    "type": "object",
+    "title": "MetadataSettings"
+   },
+   "MetadataSettings-Output": {
+    "properties": {
+     "name": {
+      "type": "string",
+      "title": "Name",
+      "default": "MetadataConfig_1"
+     },
+     "fps": {
+      "type": "integer",
+      "maximum": 25.0,
+      "minimum": 1.0,
+      "title": "Fps",
+      "default": 10
+     },
+     "analytics": {
+      "type": "boolean",
+      "title": "Analytics",
+      "default": true
+     },
+     "events": {
+      "type": "boolean",
+      "title": "Events",
+      "default": true
+     },
+     "ptz_status": {
+      "type": "boolean",
+      "title": "Ptz Status",
+      "default": false
+     },
+     "image_mode": {
+      "type": "string",
+      "enum": [
+       "none",
+       "ref",
+       "inline"
+      ],
+      "title": "Image Mode",
+      "default": "none"
+     },
+     "class_schema": {
+      "type": "string",
+      "enum": [
+       "type",
+       "candidate"
+      ],
+      "title": "Class Schema",
+      "default": "type"
+     },
+     "session_timeout_s": {
+      "type": "integer",
+      "title": "Session Timeout S",
+      "default": 60
+     }
+    },
+    "type": "object",
+    "required": [
+     "name",
+     "fps",
+     "analytics",
+     "events",
+     "ptz_status",
+     "image_mode",
+     "class_schema",
+     "session_timeout_s"
+    ],
+    "title": "MetadataSettings"
    },
    "MotionConfig": {
     "properties": {
@@ -5502,6 +7066,47 @@
      "area"
     ],
     "title": "MotionConfig"
+   },
+   "NamedItem": {
+    "properties": {
+     "key": {
+      "type": "string",
+      "title": "Key"
+     },
+     "label": {
+      "type": "string",
+      "title": "Label"
+     },
+     "desc": {
+      "type": "string",
+      "title": "Desc",
+      "default": ""
+     },
+     "onvif_type": {
+      "type": "string",
+      "title": "Onvif Type",
+      "default": ""
+     },
+     "geometry": {
+      "type": "string",
+      "title": "Geometry",
+      "default": ""
+     },
+     "classes": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Classes",
+      "default": []
+     }
+    },
+    "type": "object",
+    "required": [
+     "key",
+     "label"
+    ],
+    "title": "NamedItem"
    },
    "NetworkState": {
     "properties": {
@@ -5798,6 +7403,73 @@
      "path"
     ],
     "title": "PathIn"
+   },
+   "PlateEntry-Input": {
+    "properties": {
+     "plate": {
+      "type": "string",
+      "title": "Plate"
+     },
+     "country": {
+      "type": "string",
+      "title": "Country",
+      "default": "IN"
+     },
+     "owner": {
+      "type": "string",
+      "title": "Owner",
+      "default": ""
+     },
+     "list": {
+      "type": "string",
+      "enum": [
+       "allow",
+       "block"
+      ],
+      "title": "List",
+      "default": "allow"
+     }
+    },
+    "type": "object",
+    "required": [
+     "plate"
+    ],
+    "title": "PlateEntry"
+   },
+   "PlateEntry-Output": {
+    "properties": {
+     "plate": {
+      "type": "string",
+      "title": "Plate"
+     },
+     "country": {
+      "type": "string",
+      "title": "Country",
+      "default": "IN"
+     },
+     "owner": {
+      "type": "string",
+      "title": "Owner",
+      "default": ""
+     },
+     "list": {
+      "type": "string",
+      "enum": [
+       "allow",
+       "block"
+      ],
+      "title": "List",
+      "default": "allow"
+     }
+    },
+    "type": "object",
+    "required": [
+     "plate",
+     "country",
+     "owner",
+     "list"
+    ],
+    "title": "PlateEntry"
    },
    "ProbeAudio": {
     "properties": {
@@ -6225,6 +7897,19 @@
     ],
     "title": "RelayOutput"
    },
+   "ResultsCountOut": {
+    "properties": {
+     "updated": {
+      "type": "integer",
+      "title": "Updated"
+     }
+    },
+    "type": "object",
+    "required": [
+     "updated"
+    ],
+    "title": "ResultsCountOut"
+   },
    "ResultsOut": {
     "properties": {
      "results": {
@@ -6321,6 +8006,141 @@
      "bytesSent"
     ],
     "title": "RtspSession"
+   },
+   "ScenarioSettings-Input": {
+    "properties": {
+     "key": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Key"
+     },
+     "density": {
+      "type": "number",
+      "maximum": 5.0,
+      "minimum": 0.1,
+      "title": "Density",
+      "default": 1.0
+     },
+     "speed": {
+      "type": "number",
+      "maximum": 5.0,
+      "minimum": 0.2,
+      "title": "Speed",
+      "default": 1.0
+     },
+     "seed": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Seed"
+     },
+     "likelihood_min": {
+      "type": "number",
+      "maximum": 1.0,
+      "minimum": 0.0,
+      "title": "Likelihood Min",
+      "default": 0.75
+     },
+     "likelihood_max": {
+      "type": "number",
+      "maximum": 1.0,
+      "minimum": 0.0,
+      "title": "Likelihood Max",
+      "default": 0.98
+     },
+     "false_positive_rate": {
+      "type": "number",
+      "maximum": 1.0,
+      "minimum": 0.0,
+      "title": "False Positive Rate",
+      "default": 0.0
+     }
+    },
+    "type": "object",
+    "title": "ScenarioSettings"
+   },
+   "ScenarioSettings-Output": {
+    "properties": {
+     "key": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Key"
+     },
+     "density": {
+      "type": "number",
+      "maximum": 5.0,
+      "minimum": 0.1,
+      "title": "Density",
+      "default": 1.0
+     },
+     "speed": {
+      "type": "number",
+      "maximum": 5.0,
+      "minimum": 0.2,
+      "title": "Speed",
+      "default": 1.0
+     },
+     "seed": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Seed"
+     },
+     "likelihood_min": {
+      "type": "number",
+      "maximum": 1.0,
+      "minimum": 0.0,
+      "title": "Likelihood Min",
+      "default": 0.75
+     },
+     "likelihood_max": {
+      "type": "number",
+      "maximum": 1.0,
+      "minimum": 0.0,
+      "title": "Likelihood Max",
+      "default": 0.98
+     },
+     "false_positive_rate": {
+      "type": "number",
+      "maximum": 1.0,
+      "minimum": 0.0,
+      "title": "False Positive Rate",
+      "default": 0.0
+     }
+    },
+    "type": "object",
+    "required": [
+     "key",
+     "density",
+     "speed",
+     "seed",
+     "likelihood_min",
+     "likelihood_max",
+     "false_positive_rate"
+    ],
+    "title": "ScenarioSettings"
    },
    "ScheduleIn": {
     "properties": {
@@ -6653,6 +8473,100 @@
     ],
     "title": "SourceSpec"
    },
+   "SpawnIn": {
+    "properties": {
+     "cls": {
+      "type": "string",
+      "enum": [
+       "Human",
+       "Face",
+       "Vehicle",
+       "Bike",
+       "Animal"
+      ],
+      "title": "Cls",
+      "default": "Human"
+     },
+     "path": {
+      "type": "string",
+      "title": "Path",
+      "description": "walk | drive | cross_line | enter_zone | loiter | gate | park | approach",
+      "default": "walk"
+     },
+     "rule": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Rule"
+     },
+     "attrs": {
+      "anyOf": [
+       {
+        "additionalProperties": true,
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Attrs"
+     },
+     "waypoints": {
+      "anyOf": [
+       {
+        "items": {
+         "prefixItems": [
+          {
+           "type": "number"
+          },
+          {
+           "type": "number"
+          }
+         ],
+         "type": "array",
+         "maxItems": 2,
+         "minItems": 2
+        },
+        "type": "array"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Waypoints"
+     },
+     "count": {
+      "type": "integer",
+      "maximum": 50.0,
+      "minimum": 1.0,
+      "title": "Count",
+      "default": 1
+     }
+    },
+    "type": "object",
+    "title": "SpawnIn"
+   },
+   "SpawnOut": {
+    "properties": {
+     "ids": {
+      "items": {
+       "type": "integer"
+      },
+      "type": "array",
+      "title": "Ids"
+     }
+    },
+    "type": "object",
+    "required": [
+     "ids"
+    ],
+    "title": "SpawnOut"
+   },
    "StatsOut": {
     "properties": {
      "farm": {
@@ -6936,6 +8850,17 @@
      "relays": {
       "type": "integer",
       "title": "Relays"
+     },
+     "analytics": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Analytics"
      }
     },
     "type": "object",
@@ -6951,7 +8876,8 @@
      "third",
      "ptz",
      "inputs",
-     "relays"
+     "relays",
+     "analytics"
     ],
     "title": "TemplateOut"
    },

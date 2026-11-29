@@ -47,6 +47,8 @@ Full list of endpoints: `http://<host>:9000/docs`.
 ```
 py tools/onvif_smoke.py <host> <port> [user] [pass] [--manager URL --token JWT --camera-id N]   # acts like an NVR
 py tools/wsd_probe.py [seconds] [interface_ip]                                                 # "search cameras"
+py tools/onvif_analytics_smoke.py <host> <port> [user] [pass]                                   # Profile M checks (AI camera)
+py tools/metadata_probe.py rtsp://user:pass@host:8554/camNNN/main_ai [seconds] [--show N]       # read the metadata track
 pytest                                    # unit tests
 set VCAM_IT=192.168.1.17:8005 && pytest -m integration                                         # against a running camera
 ```
@@ -59,7 +61,10 @@ image / RTSP-relay sources, footage by path with live switching, Encode + Passth
 live imaging + ePTZ via ZMQ, OSD (clock, name, event alerts), snapshots, event simulator (manual, scheduled,
 random, bulk), faults (offline, stream drop, reboot, freeze, video loss, clock drift, slow ONVIF, password
 changed, flapping, ONVIF error), ONVIF Inspector, camera web API, Manager API + WebSocket, restart persistence.
+Analytics (Profile M simulation, `app/analytics/`): scene simulator, rule engine, RuleEngine events, metadata RTSP
+track via `AnalyticsMuxer` (`camNNN/<stream>_ai`), ONVIF Analytics service, metadata/analytics configs, box overlay,
+AI faults. Plan: `../plan/ANALYTICS_IMPLEMENTATION_PLAN.md`.
 
 Not done yet (P1/P2 in the spec): IP Mode alias management (`network/`), HTTPS, audio, multicast, folder
 playlists, shared passthrough feeds (each passthrough camera runs its own `-c copy` FFmpeg, ~0.04 cores),
-privacy masks, Profile G/M, the web client (separate plan).
+privacy masks, Profile G; analytics vendor dialects, crops and annotation replay.
