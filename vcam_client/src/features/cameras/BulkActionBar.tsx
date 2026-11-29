@@ -1,7 +1,7 @@
-import { Film, Play, RefreshCw, RotateCcw, ShieldAlert, Square, Trash2, X, Zap } from "lucide-react"
+import { BrainCircuit, Film, Play, RefreshCw, RotateCcw, ShieldAlert, Square, Trash2, X, Zap } from "lucide-react"
 import { useState } from "react"
 import { toast } from "sonner"
-import { useBulkAction, useBulkFault, useBulkSource, useBulkTrigger, useFaultTypes } from "@/api/queries"
+import { useAnalyticsCatalog, useBulkAction, useBulkAnalytics, useBulkFault, useBulkSource, useBulkTrigger, useFaultTypes } from "@/api/queries"
 import type { BulkAction, SourceSpec } from "@/api/types"
 import { ConfirmDialog } from "@/components/ConfirmDialog"
 import { SourcePicker, StreamModePicker } from "@/components/SourcePicker"
@@ -18,6 +18,8 @@ export function BulkActionBar({ ids, onClear }: { ids: number[]; onClear: () => 
   const trigger = useBulkTrigger()
   const fault = useBulkFault()
   const faultTypes = useFaultTypes()
+  const analytics = useBulkAnalytics()
+  const catalog = useAnalyticsCatalog()
   const [confirm, setConfirm] = useState(false)
   const [sourceOpen, setSourceOpen] = useState(false)
   const n = ids.length
@@ -46,6 +48,23 @@ export function BulkActionBar({ ids, onClear }: { ids: number[]; onClear: () => 
               {k.replace("_", " ")}
             </DropdownMenuItem>
           ))}
+        </DropdownMenuContent>
+      </DropdownMenu>
+      <DropdownMenu>
+        <DropdownMenuTrigger asChild><Button size="sm" variant="ghost"><BrainCircuit /> Analytics</Button></DropdownMenuTrigger>
+        <DropdownMenuContent className="w-60">
+          <DropdownMenuLabel>Make AI cameras (Profile M)</DropdownMenuLabel>
+          <DropdownMenuItem onSelect={() => analytics.mutate({ ids, enable: "ai", disable: false, scenario: null, density: null })}>Human & vehicle detection</DropdownMenuItem>
+          <DropdownMenuItem onSelect={() => analytics.mutate({ ids, enable: "face", disable: false, scenario: null, density: null })}>Face recognition</DropdownMenuItem>
+          <DropdownMenuItem onSelect={() => analytics.mutate({ ids, enable: "lpr", disable: false, scenario: null, density: null })}>License plates</DropdownMenuItem>
+          <DropdownMenuSeparator />
+          <DropdownMenuLabel>Scenario</DropdownMenuLabel>
+          {(catalog.data?.scenarios ?? []).map((sc) => (
+            <DropdownMenuItem key={sc.key} onSelect={() => analytics.mutate({ ids, enable: null, disable: false, scenario: sc.key, density: null })}>{sc.label}</DropdownMenuItem>
+          ))}
+          <DropdownMenuItem onSelect={() => analytics.mutate({ ids, enable: null, disable: false, scenario: "", density: null })}>Idle</DropdownMenuItem>
+          <DropdownMenuSeparator />
+          <DropdownMenuItem variant="destructive" onSelect={() => analytics.mutate({ ids, enable: null, disable: true, scenario: null, density: null })}>Turn analytics off</DropdownMenuItem>
         </DropdownMenuContent>
       </DropdownMenu>
       <DropdownMenu>

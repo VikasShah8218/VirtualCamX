@@ -62,6 +62,14 @@
 
   --color-video: var(--video-bg);
 
+  --color-ai-human: var(--ai-human);
+  --color-ai-vehicle: var(--ai-vehicle);
+  --color-ai-face: var(--ai-face);
+  --color-ai-bike: var(--ai-bike);
+  --color-ai-animal: var(--ai-animal);
+  --color-ai-rule: var(--ai-rule);
+  --color-ai-rule-line: var(--ai-rule-line);
+
   --radius-sm: calc(var(--radius) * 0.6);
   --radius-md: calc(var(--radius) * 0.8);
   --radius-lg: var(--radius);

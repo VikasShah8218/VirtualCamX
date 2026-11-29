@@ -119,7 +119,7 @@ function EntryDetail({ id }: { id: number | null }) {
 
 const TOKEN_CLASS = { tag: "text-primary", attr: "text-chart-4", value: "text-chart-2", text: "text-foreground", punct: "text-muted-foreground" } as const
 
-function XmlBlock({ xml, name }: { xml: string; name: string }) {
+export function XmlBlock({ xml, name }: { xml: string; name: string }) {
   const pretty = useMemo(() => prettyXml(xml), [xml])
   const tokens = useMemo(() => tokenizeXml(pretty), [pretty])
   const download = () => {

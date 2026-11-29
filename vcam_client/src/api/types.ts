@@ -1,6 +1,6 @@
 /** Short names for the generated API types (src/api/manager.d.ts, src/api/camera.d.ts). */
 import type { components as Cam } from "./camera"
-import type { components as M } from "./manager"
+import type { components as M, paths as P } from "./manager"
 
 type S = M["schemas"]
 type C = Cam["schemas"]
@@ -39,6 +39,20 @@ export type MediaItem = S["MediaItemOut"]
 export type Job = S["JobOut"]
 export type Template = S["TemplateOut"]
 export type AdminUser = S["AdminUserOut"]
+
+// ---- Analytics (Profile M simulation) ----
+// The GET response shape is what the editor works on (draft) and PUTs back
+export type AnalyticsState = P["/api/v1/cameras/{camera_id}/analytics"]["get"]["responses"]["200"]["content"]["application/json"]
+export type AnalyticsStateIn = S["AnalyticsState-Input"]
+export type AnalyticsRule = AnalyticsState["rules"][number]
+export type AnalyticsModule = AnalyticsState["modules"][number]
+export type AnalyticsLive = S["LiveOut"]
+export type AnalyticsObject = S["LiveObject"]
+export type AnalyticsCatalog = S["CatalogOut"]
+export type AnalyticsEvent = S["AnalyticsEventOut"]
+export type MetadataDoc = S["MetadataDoc"]
+export type SpawnIn = S["SpawnIn"]
+export type BulkAnalyticsIn = S["BulkAnalyticsIn"]
 
 // ---- CameraState (same document on both APIs) ----
 export type CameraState = C["CameraState"]
