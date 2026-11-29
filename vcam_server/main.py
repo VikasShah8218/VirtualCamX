@@ -85,6 +85,7 @@ async def lifespan(app: FastAPI):
 
 
 def build_app() -> FastAPI:
+    from app.analytics.router import router as analytics_router
     from app.auth.router import router as auth_router
     from app.cameras.router import live_router
     from app.cameras.router import router as cameras_router
@@ -99,7 +100,7 @@ def build_app() -> FastAPI:
     app = FastAPI(title="VirtualCamX Manager API", version="1.0.0", lifespan=lifespan)
     app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["*"], allow_headers=["*"])
     for r in (auth_router, cameras_router, live_router, templates_router, media_router, events_router, faults_router,
-              inspector_router, system_router, ws_router):
+              inspector_router, system_router, ws_router, analytics_router):
         app.include_router(r)
 
     from fastapi import HTTPException

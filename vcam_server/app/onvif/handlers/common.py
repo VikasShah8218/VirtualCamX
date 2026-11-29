@@ -130,18 +130,30 @@ def ptz_config_xml(tag: str, st: CameraState, c: PtzConfigModel) -> Xml:
 
 
 def profile1_xml(tag: str, st: CameraState, p: MediaProfile) -> Xml:
+    from app.onvif.handlers.analytics_common import metadata_config_xml, va_config_xml
+
     vsc = st.vsc(p.vsc_token) if p.vsc_token else None
     vec = st.encoder(p.vec_token) if p.vec_token else None
     ptz = st.ptz_config(p.ptz_token) if p.ptz_token else None
-    return el(
+    ai = st.capabilities.has_analytics
+    return el(  # element order is fixed by tt:Profile
         tag,
         el("tt:Name", p.name),
         vsc_xml("tt:VideoSourceConfiguration", st, vsc) if vsc else None,
         vec1_xml("tt:VideoEncoderConfiguration", st, vec) if vec else None,
+        va_config_xml("tt:VideoAnalyticsConfiguration", st) if ai and p.va_token else None,
         ptz_config_xml("tt:PTZConfiguration", st, ptz) if ptz else None,
+        metadata_config_xml("tt:MetadataConfiguration", st) if ai and p.meta_token else None,
         token=p.token,
         fixed=p.fixed,
     )
+
+
+def stream_path_key(st: CameraState, p: MediaProfile, stream_key: str) -> str:
+    """RTSP path under camNNN/: profiles with a metadata configuration get the `_ai` (video + metadata) path."""
+    if p.meta_token and st.analytics.enabled and st.capabilities.has_analytics:
+        return f"{stream_key}_ai"
+    return stream_key
 
 
 def osd_xml(tag: str, st: CameraState, o: OsdItem) -> Xml:

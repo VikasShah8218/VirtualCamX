@@ -5,14 +5,9 @@ It is stored as JSON in Camera.state. See plan/BACKEND_IMPLEMENTATION_PLAN.md se
 """
 from typing import Literal
 
-from pydantic import BaseModel as _PydanticModel
-from pydantic import ConfigDict, Field
+from pydantic import Field
 
-
-class BaseModel(_PydanticModel):
-    # Fields with defaults are always present in responses: say so in the OpenAPI schema, so the
-    # generated TypeScript types (vcam_client) do not mark them optional.
-    model_config = ConfigDict(json_schema_serialization_defaults_required=True)
+from app.cameras.base import BaseModel
 
 Encoding = Literal["H264", "H265", "JPEG"]
 StreamKey = Literal["main", "sub", "third"]
@@ -113,6 +108,8 @@ class MediaProfile(BaseModel):
     vsc_token: str | None = "VideoSourceConfig_1"
     vec_token: str | None = None
     ptz_token: str | None = None
+    va_token: str | None = None  # VideoAnalyticsConfiguration (Profile M)
+    meta_token: str | None = None  # MetadataConfiguration: stream URI gets the metadata track
 
 
 class ImagingSettings(BaseModel):
@@ -204,6 +201,7 @@ class StreamOptions(BaseModel):
 
 class Capabilities(BaseModel):
     has_ptz: bool = False
+    has_analytics: bool = False  # ONVIF Analytics service + metadata (Profile M)
     has_audio: bool = False
     max_profiles: int = 6
     max_osd: int = 4
@@ -230,6 +228,7 @@ class CameraState(BaseModel):
     motion: MotionConfig = Field(default_factory=MotionConfig)
     security: SecurityState = Field(default_factory=SecurityState)
     capabilities: Capabilities = Field(default_factory=Capabilities)
+    analytics: "AnalyticsState" = Field(default_factory=lambda: AnalyticsState())
 
     # ---- lookups ---------------------------------------------------------------------------
     def encoder(self, token: str) -> VideoEncoderConfig | None:
@@ -248,5 +247,10 @@ class CameraState(BaseModel):
         return next((c for c in self.ptz_configs if c.token == token), None)
 
     def use_count(self, kind: str, token: str) -> int:
-        attr = {"vsc": "vsc_token", "vec": "vec_token", "ptz": "ptz_token"}[kind]
+        attr = {"vsc": "vsc_token", "vec": "vec_token", "ptz": "ptz_token", "va": "va_token", "meta": "meta_token"}[kind]
         return sum(1 for p in self.profiles if getattr(p, attr) == token)
+
+
+from app.analytics.models import AnalyticsState  # noqa: E402  (analytics models build on BaseModel above)
+
+CameraState.model_rebuild()

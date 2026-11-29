@@ -102,13 +102,20 @@ async def delete_profile(rt, token: str) -> None:
 
 
 async def set_profile_ref(rt, profile_token: str, kind: str, config_token: str | None) -> None:
-    """kind: vsc | vec | ptz. config_token None = remove."""
+    """kind: vsc | vec | ptz | va | meta. config_token None = remove."""
     st = rt.state
     p = st.profile(profile_token)
     if p is None:
         raise no_profile(profile_token)
     if config_token is not None:
-        exists = {"vsc": st.vsc, "vec": st.encoder, "ptz": st.ptz_config}[kind](config_token)
+        from app.analytics.models import META_TOKEN, VA_TOKEN
+
+        lookups = {
+            "vsc": st.vsc, "vec": st.encoder, "ptz": st.ptz_config,
+            "va": lambda t: t if t == VA_TOKEN and st.capabilities.has_analytics else None,
+            "meta": lambda t: t if t == META_TOKEN and st.capabilities.has_analytics else None,
+        }
+        exists = lookups[kind](config_token)
         if exists is None:
             raise no_config(config_token)
 

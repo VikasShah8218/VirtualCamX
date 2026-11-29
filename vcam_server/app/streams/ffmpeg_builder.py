@@ -73,13 +73,14 @@ class StreamSpec:
     font: str | None = "fonts/osd.ttf"
     snapshot_file: str | None = None  # relative to data dir
     zmq_port: int = 0
+    ai_boxes: int = 0  # analytics overlay: number of drawbox filters moved over ZMQ
     live: LiveParams = field(default_factory=LiveParams)
 
     def restart_key(self) -> tuple:
         """Everything that needs an FFmpeg restart when it changes (live params excluded)."""
         return (
             self.mode, self.input, self.native_w, self.native_h, self.native_fps, self.outputs,
-            self.osd, self.mirror, self.flip, self.banner, self.font, self.snapshot_file, self.zmq_port,
+            self.osd, self.mirror, self.flip, self.banner, self.font, self.snapshot_file, self.zmq_port, self.ai_boxes,
         )
 
 
@@ -155,6 +156,10 @@ def build_filtergraph(spec: StreamSpec) -> tuple[str, list[str]]:
         chain.append("vflip")
     chain.append(f"eq@img=brightness={lv.brightness:.3f}:contrast={lv.contrast:.3f}:saturation={lv.saturation:.3f}")
     chain.append(f"hue@ir=s={0 if lv.gray else 1}")
+    if spec.ai_boxes and spec.zmq_port:
+        from app.analytics.overlay import filter_chain
+
+        chain += filter_chain(spec.ai_boxes, H)
 
     scale_ref = H / 1080.0
     margin = max(8, int(20 * scale_ref))

@@ -235,3 +235,4 @@ class TemplateOut(BaseModel):
     ptz: bool
     inputs: int
     relays: int
+    analytics: str | None = None  # ai | face | lpr: AI camera (Profile M)

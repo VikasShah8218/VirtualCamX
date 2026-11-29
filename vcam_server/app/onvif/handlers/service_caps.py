@@ -33,7 +33,7 @@ def media_caps(ctx: OnvifContext) -> Xml:
 
 def media2_caps(ctx: OnvifContext) -> Xml:
     st = ctx.state
-    configs = "VideoSource VideoEncoder" + (" PTZ" if st.capabilities.has_ptz else "")
+    configs = "VideoSource VideoEncoder" + (" PTZ" if st.capabilities.has_ptz else "") + (" Analytics Metadata" if st.capabilities.has_analytics else "")
     return el(
         "tr2:Capabilities",
         el("tr2:ProfileCapabilities", MaximumNumberOfProfiles=st.capabilities.max_profiles, ConfigurationsSupported=configs),
@@ -68,6 +68,12 @@ def deviceio_caps(ctx: OnvifContext) -> Xml:
               RelayOutputs=len(io.relays), DigitalInputs=len(io.inputs), SerialPorts=0)
 
 
+def analytics_caps(ctx: OnvifContext) -> Xml:
+    return el("tan:Capabilities", RuleSupport=True, AnalyticsModuleSupport=True, CellBasedSceneDescriptionSupported=True,
+              RuleOptionsSupported=True, AnalyticsModuleOptionsSupported=True, SupportedMetadata=True,
+              ImageSendingType="Embedded" if ctx.state.analytics.metadata.image_mode == "inline" else None)
+
+
 def services(ctx: OnvifContext) -> list[tuple[str, callable]]:
     out = [
         (NS.DEVICE, device_caps),
@@ -79,4 +85,6 @@ def services(ctx: OnvifContext) -> list[tuple[str, callable]]:
     if ctx.state.capabilities.has_ptz:
         out.append((NS.PTZ, ptz_caps))
     out.append((NS.DEVICEIO, deviceio_caps))
+    if ctx.state.capabilities.has_analytics:
+        out.append((NS.ANALYTICS, analytics_caps))
     return out

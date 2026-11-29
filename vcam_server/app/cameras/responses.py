@@ -63,6 +63,8 @@ class CameraOut(BaseModel):
     faults: list[FaultOut]
     subscriptions: int
     has_ptz: bool
+    has_analytics: bool = False
+    analytics_enabled: bool = False
     identity: Identity
 
 

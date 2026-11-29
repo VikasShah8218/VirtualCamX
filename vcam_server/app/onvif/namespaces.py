@@ -8,6 +8,7 @@ EVENTS = "http://www.onvif.org/ver10/events/wsdl"
 IMAGING = "http://www.onvif.org/ver20/imaging/wsdl"
 PTZ = "http://www.onvif.org/ver20/ptz/wsdl"
 DEVICEIO = "http://www.onvif.org/ver10/deviceIO/wsdl"
+ANALYTICS = "http://www.onvif.org/ver20/analytics/wsdl"
 SCHEMA = "http://www.onvif.org/ver10/schema"
 TOPICS = "http://www.onvif.org/ver10/topics"
 ERROR = "http://www.onvif.org/ver10/error"
@@ -35,6 +36,7 @@ PREFIXES = {
     "timg": IMAGING,
     "tptz": PTZ,
     "tmd": DEVICEIO,
+    "tan": ANALYTICS,
     "tt": SCHEMA,
     "tns1": TOPICS,
     "ter": ERROR,
@@ -53,6 +55,7 @@ SERVICE_PATHS = {
     IMAGING: "imaging_service",
     PTZ: "ptz_service",
     DEVICEIO: "deviceio_service",
+    ANALYTICS: "analytics_service",
 }
 
 SERVICE_VERSIONS = {
@@ -63,4 +66,5 @@ SERVICE_VERSIONS = {
     IMAGING: (2, 60),
     PTZ: (2, 60),
     DEVICEIO: (2, 60),
+    ANALYTICS: (2, 60),
 }
