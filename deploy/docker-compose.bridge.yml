@@ -26,7 +26,7 @@ services:
       - path: ../vcam_server/.env
         required: false
     environment:
-      DATA_DIR: /data
+      VCAMX_DATA_DIR: /data
       BIN_DIR: /app/bin
       MANAGER_HOST: 0.0.0.0
       HOST_IP: ${HOST_IP:?Set HOST_IP in vcam_server/.env to this PC's LAN IP (e.g. 192.168.1.8)}

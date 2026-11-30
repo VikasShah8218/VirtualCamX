@@ -117,7 +117,7 @@ class EventBroker:
     def initial_messages(self, sub: Subscription) -> list[EventMessage]:
         now = self.rt.clock.now()
         return [
-            EventMessage(m.topic, now, "Initialized", m.source, m.data)
+            EventMessage(m.topic, now, "Initialized", m.source, m.data, m.key)
             for m in self.properties.values()
             if sub.matches(m.topic)
         ]

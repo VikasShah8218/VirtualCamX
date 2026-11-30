@@ -6,6 +6,7 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Literal
 
+from pydantic import Field
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 SERVICE_DIR = Path(__file__).resolve().parents[1]  # .../vcam_server
@@ -19,7 +20,8 @@ class VcamSettings(BaseSettings):
     manager_port: int = 9000
     host_ip: str = ""  # IP advertised to NVRs in Port Mode; empty = auto-detect
     wsd_interface_ip: str = ""  # NIC used for WS-Discovery multicast; empty = host_ip
-    data_dir: Path = Path("data")
+    # Own env name (VCAMX_DATA_DIR) so a parent process's DATA_DIR (e.g. USM) cannot redirect it
+    data_dir: Path = Field(Path("data"), validation_alias="VCAMX_DATA_DIR")
     bin_dir: Path = Path("bin")  # relative paths are relative to vcam_server/
     log_level: str = "INFO"
 
