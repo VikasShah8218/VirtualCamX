@@ -52,7 +52,7 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
     PIP_DISABLE_PIP_VERSION_CHECK=1 \
     TZ=UTC \
     # Container paths (override what a shared .env may say for a local Windows run)
-    DATA_DIR=/data \
+    VCAMX_DATA_DIR=/data \
     BIN_DIR=/app/bin \
     MANAGER_HOST=0.0.0.0
 

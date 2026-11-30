@@ -28,7 +28,7 @@ Edit at least:
 | `HOST_IP` | the host's LAN IP that NVRs connect to. Optional on Linux host network, **required** for bridge mode |
 | `VCAMX_MEDIA_DIR` | host folder with your footage (mounted read-only at `/media`) |
 
-Compose always forces the container paths (`DATA_DIR=/data`, `BIN_DIR=/app/bin`), so the same
+Compose always forces the container paths (`VCAMX_DATA_DIR=/data`, `BIN_DIR=/app/bin`), so the same
 `.env` keeps working for a local Windows run too. Keys under *Docker only* are ignored by the server.
 
 > Always pass `--env-file ../vcam_server/.env` to `docker compose` - that is what lets compose use
