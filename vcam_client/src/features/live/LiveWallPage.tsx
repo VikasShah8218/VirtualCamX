@@ -11,7 +11,7 @@ import { Button } from "@/components/ui/button"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
 import { getToken } from "@/lib/auth/session"
-import { eventActive } from "@/lib/format"
+import { activeStreams, eventActive } from "@/lib/format"
 import { useLiveEvents } from "@/lib/realtime"
 import { readStored, writeStored } from "@/lib/storage"
 import { useInterval } from "@/lib/useInterval"
@@ -86,7 +86,9 @@ function Tile({ c, big, onToggle }: { c: Camera; big?: boolean; onToggle: () => 
   useInterval(() => setNow(Date.now()), 1000)
   // Red border while this camera has an active alarm in the last events
   const alarm = events.some((e) => e.camera_id === c.id && eventActive(e.data) && now - new Date(e.utc_time).getTime() < 15_000)
-  const stream = big ? (c.streams.find((s) => s.encoding === "H264")?.key ?? "main") : (c.streams.find((s) => s.key !== "main" && s.encoding === "H264")?.key ?? c.streams.find((s) => s.encoding === "H264")?.key ?? "sub")
+  const active = activeStreams(c)
+  const anyH264 = active.find((s) => s.encoding === "H264")?.key ?? active[0]?.key ?? "main"
+  const stream = big ? anyH264 : (active.find((s) => s.key !== "main" && s.encoding === "H264")?.key ?? anyH264)
   return (
     <div className={cn("group relative overflow-hidden rounded-lg border-2 border-transparent", alarm && "border-danger")} onDoubleClick={onToggle}>
       <LivePlayer

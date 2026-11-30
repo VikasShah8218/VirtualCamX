@@ -77,6 +77,7 @@ class VideoEncoderConfig(BaseModel):
     token: str
     name: str
     stream_key: StreamKey
+    enabled: bool = True  # off = FFmpeg does not encode it, no RTSP path, profile hidden from ONVIF
     encoding: Encoding = "H264"
     width: int = 1920
     height: int = 1080
@@ -239,6 +240,14 @@ class CameraState(BaseModel):
 
     def profile(self, token: str) -> MediaProfile | None:
         return next((p for p in self.profiles if p.token == token), None)
+
+    def profile_enabled(self, p: MediaProfile) -> bool:
+        """A profile whose video encoder (stream) is disabled is hidden from NVRs, like on a real camera."""
+        e = self.encoder(p.vec_token) if p.vec_token else None
+        return e is None or e.enabled
+
+    def enabled_profiles(self) -> list[MediaProfile]:
+        return [p for p in self.profiles if self.profile_enabled(p)]
 
     def vsc(self, token: str) -> VideoSourceConfig | None:
         return next((c for c in self.video_source_configs if c.token == token), None)

@@ -33,6 +33,7 @@ class WorkerStatus(str, Enum):
     RUNNING = "running"
     BACKOFF = "backoff"
     ERROR = "error"
+    IDLE = "idle"  # every stream is disabled: no FFmpeg process
 
 
 class StreamWorker:
@@ -137,6 +138,13 @@ class StreamWorker:
             self._restart_evt.clear()
             try:
                 self.spec = build_spec(self.rt)
+                if not self.spec.outputs:  # all streams disabled: no encode, no decode
+                    if self.status != WorkerStatus.IDLE:
+                        logger.info("[%s] all streams disabled -> FFmpeg not running", self.rt.name)
+                    self.status = WorkerStatus.IDLE
+                    self.last_error = None
+                    await self._wait_restart(SPEC_RECHECK_S)
+                    continue
                 argv = build_argv(
                     self.spec, settings.ffmpeg_path, self.rt.manager.mediamtx.publish_base(),
                     settings.x264_preset, freeze_file=self.rt.faults.freeze_file,

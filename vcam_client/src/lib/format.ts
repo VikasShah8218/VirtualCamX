@@ -1,5 +1,10 @@
 import { formatDistanceToNowStrict } from "date-fns"
 
+/** Streams that are enabled (a disabled stream is not encoded and cannot be played). */
+export function activeStreams<S extends { enabled?: boolean }>(c: { streams: S[] }): S[] {
+  return c.streams.filter((s) => s.enabled !== false)
+}
+
 export function fmtKbps(kbps: number | null | undefined): string {
   if (kbps == null || !Number.isFinite(kbps)) return "—"
   if (kbps >= 1000) return `${(kbps / 1000).toFixed(kbps >= 10000 ? 0 : 1)} Mbps`

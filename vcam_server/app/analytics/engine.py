@@ -105,7 +105,7 @@ class AnalyticsEngine:
         for p in st.profiles:
             if p.meta_token and p.vec_token:
                 e = st.encoder(p.vec_token)
-                if e:
+                if e and e.enabled:
                     out.add(e.stream_key)
         return out
 

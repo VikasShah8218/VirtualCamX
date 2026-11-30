@@ -8683,6 +8683,11 @@
       "type": "string",
       "title": "Key"
      },
+     "enabled": {
+      "type": "boolean",
+      "title": "Enabled",
+      "default": true
+     },
      "encoding": {
       "type": "string",
       "title": "Encoding"
@@ -8707,6 +8712,7 @@
     "type": "object",
     "required": [
      "key",
+     "enabled",
      "encoding",
      "width",
      "height",
@@ -9045,6 +9051,11 @@
       ],
       "title": "Stream Key"
      },
+     "enabled": {
+      "type": "boolean",
+      "title": "Enabled",
+      "default": true
+     },
      "encoding": {
       "type": "string",
       "enum": [
@@ -9130,6 +9141,7 @@
      "token",
      "name",
      "stream_key",
+     "enabled",
      "encoding",
      "width",
      "height",

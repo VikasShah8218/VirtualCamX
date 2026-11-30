@@ -3310,6 +3310,11 @@ export interface components {
         StreamSummary: {
             /** Key */
             key: string;
+            /**
+             * Enabled
+             * @default true
+             */
+            enabled: boolean;
             /** Encoding */
             encoding: string;
             /** Width */
@@ -3452,6 +3457,11 @@ export interface components {
              * @enum {string}
              */
             stream_key: "main" | "sub" | "third";
+            /**
+             * Enabled
+             * @default true
+             */
+            enabled: boolean;
             /**
              * Encoding
              * @default H264

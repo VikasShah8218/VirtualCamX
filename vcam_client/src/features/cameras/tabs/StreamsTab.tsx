@@ -5,6 +5,7 @@ import { SaveBar } from "@/components/SaveBar"
 import { Input } from "@/components/ui/input"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { Slider } from "@/components/ui/slider"
+import { Switch } from "@/components/ui/switch"
 import { useDraft } from "@/lib/useDraft"
 
 const FPS = [1, 2, 3, 5, 8, 10, 12, 15, 20, 25, 30]
@@ -36,8 +37,12 @@ function EncoderCard({ e, opts, onChange }: { e: VideoEncoder; opts?: StreamOpti
   const fpsList = FPS.filter((f) => f <= (opts?.max_fps ?? 30))
   const isH26x = e.encoding !== "JPEG"
   return (
-    <Section title={<span className="capitalize">{e.stream_key} stream</span>} description={`${e.token} · ONVIF name "${e.name}"`}>
-      <div className="grid grid-cols-2 gap-3">
+    <Section
+      title={<span className="capitalize">{e.stream_key} stream</span>}
+      description={e.enabled ? `${e.token} · ONVIF name "${e.name}"` : "Disabled: not encoded (no CPU), no RTSP, profile hidden from NVRs"}
+      actions={<Switch checked={e.enabled} onCheckedChange={(v) => onChange({ enabled: v })} aria-label={`Enable ${e.stream_key} stream`} />}
+    >
+      <fieldset disabled={!e.enabled} className="grid grid-cols-2 gap-3 disabled:opacity-50">
         <Field label="Codec">
           <Select value={e.encoding} onValueChange={(v) => onChange({ encoding: v as VideoEncoder["encoding"] })}>
             <SelectTrigger><SelectValue /></SelectTrigger>
@@ -79,7 +84,7 @@ function EncoderCard({ e, opts, onChange }: { e: VideoEncoder; opts?: StreamOpti
         <Field label={`Quality ${e.quality}`} className="col-span-2" hint="Used by VBR and MJPEG (1 = smallest, 10 = best)">
           <Slider value={[e.quality]} min={1} max={10} step={1} onValueChange={([v]) => onChange({ quality: v })} />
         </Field>
-      </div>
+      </fieldset>
     </Section>
   )
 }

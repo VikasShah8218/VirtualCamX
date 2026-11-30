@@ -1424,6 +1424,11 @@ export interface components {
              */
             stream_key: "main" | "sub" | "third";
             /**
+             * Enabled
+             * @default true
+             */
+            enabled: boolean;
+            /**
              * Encoding
              * @default H264
              * @enum {string}

@@ -13,7 +13,7 @@ import { Input } from "@/components/ui/input"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
-import { fmtKbps } from "@/lib/format"
+import { activeStreams, fmtKbps } from "@/lib/format"
 import { useInterval } from "@/lib/useInterval"
 import { useLiveStats } from "@/lib/realtime"
 import { sourceLabel } from "@/lib/source"
@@ -191,7 +191,7 @@ function CameraRow({ c, selected, onToggle, readers, kbps }: { c: Camera; select
         {c.source.type === "file" && <span className={cn("ml-1.5 rounded px-1 py-0.5 text-[10px]", c.worker.mode === "passthrough" ? "bg-success/15 text-success" : "bg-muted text-muted-foreground")}>{c.worker.mode ?? c.stream_mode}</span>}
       </TableCell>
       <TableCell className="hidden text-xs text-muted-foreground md:table-cell">
-        {c.streams.map((s) => `${s.encoding} ${s.height}p`).join(" · ")}
+        {activeStreams(c).map((s) => `${s.encoding} ${s.height}p`).join(" · ") || "streams off"}
       </TableCell>
       <TableCell className="text-right tabular-nums">{readers ?? 0}</TableCell>
       <TableCell className="text-right text-xs tabular-nums">{fmtKbps(kbps)}</TableCell>

@@ -39,6 +39,8 @@ async def grab(rt, profile_token: str | None = None) -> bytes | None:
     stream = "main"
     prof = rt.state.profile(profile_token) if profile_token else None
     enc = rt.state.encoder(prof.vec_token) if prof and prof.vec_token else None
+    if enc is None or not enc.enabled:
+        enc = next((e for e in rt.state.video_encoders if e.enabled), None)
     if enc:
         stream = enc.stream_key
     url = f"{rt.manager.mediamtx.internal_read_base()}/{rt.path_prefix}/{stream}"

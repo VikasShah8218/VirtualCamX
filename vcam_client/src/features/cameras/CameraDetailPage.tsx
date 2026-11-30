@@ -18,6 +18,7 @@ import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
 import { getToken } from "@/lib/auth/session"
 import { cn } from "@/lib/utils"
+import { activeStreams } from "@/lib/format"
 
 const TABS = [
   { id: "overview", label: "Overview", load: () => import("./tabs/OverviewTab").then((m) => ({ default: m.OverviewTab })) },
@@ -153,29 +154,30 @@ function Header({ c }: { c: Camera }) {
 }
 
 function LiveSection({ c }: { c: Camera }) {
-  const streams = c.streams.map((s) => s.key)
+  const active = activeStreams(c)
   // Browsers do not all decode H.265 over WebRTC: start on the first H.264 stream
-  const firstH264 = c.streams.find((s) => s.encoding === "H264")?.key ?? streams[0]
-  const [stream, setStream] = useState(firstH264)
+  const firstH264 = active.find((s) => s.encoding === "H264")?.key ?? active[0]?.key
+  const [picked, setStream] = useState(firstH264)
   const [overlay, setOverlay] = useState(true)
-  const info = c.streams.find((s) => s.key === stream)
+  const stream = active.some((s) => s.key === picked) ? picked : firstH264  // picked stream may have been disabled
+  const info = active.find((s) => s.key === stream)
   return (
     <Section
       title="Live"
       actions={
         <div className="flex items-center gap-2">
           <ToggleGroup type="single" size="sm" variant="outline" value={stream} onValueChange={(v) => v && setStream(v)}>
-            {c.streams.map((s) => <ToggleGroupItem key={s.key} value={s.key} className="px-2.5 text-xs">{s.key} · {s.encoding}</ToggleGroupItem>)}
+            {active.map((s) => <ToggleGroupItem key={s.key} value={s.key} className="px-2.5 text-xs">{s.key} · {s.encoding}</ToggleGroupItem>)}
           </ToggleGroup>
           <Button variant="ghost" size="icon-sm" title="Stats overlay" className={cn(overlay && "text-primary")} onClick={() => setOverlay((o) => !o)}><Gauge /></Button>
           <Button asChild variant="ghost" size="icon-sm" title="Open snapshot"><a href={snapshotUrl(c.id, Date.now())} target="_blank" rel="noreferrer"><ImageIcon /></a></Button>
         </div>
       }
     >
-      {c.status === "running" ? (
+      {c.status === "running" && stream ? (
         <LivePlayer key={`${c.id}-${stream}`} whepUrl={managerWhepUrl(c.id, stream)} headers={{ Authorization: `Bearer ${getToken() ?? ""}` }} snapshotUrl={(b) => snapshotUrl(c.id, b)} overlay={overlay} className="aspect-video w-full" />
       ) : (
-        <div className="grid aspect-video w-full place-items-center rounded-lg bg-video text-sm text-muted-foreground">Camera is {c.status}</div>
+        <div className="grid aspect-video w-full place-items-center rounded-lg bg-video text-sm text-muted-foreground">{c.status === "running" ? "All streams are disabled (Streams tab)" : `Camera is ${c.status}`}</div>
       )}
       {info?.encoding === "H265" && <div className="mt-2 text-xs text-warning">H.265 over WebRTC needs a recent browser with hardware decoding. If it stays black, switch to an H.264 stream.</div>}
     </Section>

@@ -3002,6 +3002,11 @@
       ],
       "title": "Stream Key"
      },
+     "enabled": {
+      "type": "boolean",
+      "title": "Enabled",
+      "default": true
+     },
      "encoding": {
       "type": "string",
       "enum": [
@@ -3087,6 +3092,7 @@
      "token",
      "name",
      "stream_key",
+     "enabled",
      "encoding",
      "width",
      "height",

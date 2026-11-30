@@ -56,6 +56,8 @@ def build_spec(rt: "CameraRuntime") -> StreamSpec:
     inp, banner = _input(rt)
     outputs = []
     for e in st.video_encoders:
+        if not e.enabled:
+            continue
         outputs.append(
             OutputSpec(
                 key=e.stream_key, encoding=e.encoding, width=e.width, height=e.height, fps=e.fps,

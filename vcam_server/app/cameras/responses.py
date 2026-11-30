@@ -10,6 +10,7 @@ from app.cameras.state import BaseModel, Identity, SourceSpec
 
 class StreamSummary(BaseModel):
     key: str
+    enabled: bool = True
     encoding: str
     width: int
     height: int

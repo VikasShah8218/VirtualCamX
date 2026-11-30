@@ -22,7 +22,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Switch } from "@/components/ui/switch"
 import { XmlBlock } from "@/features/inspector/InspectorView"
 import { getToken } from "@/lib/auth/session"
-import { fmtBytes, topicLabel } from "@/lib/format"
+import { activeStreams, fmtBytes, topicLabel } from "@/lib/format"
 import { useDraft } from "@/lib/useDraft"
 import { cn } from "@/lib/utils"
 import { newRule, rulePatch, RulesPanel } from "./RulesPanel"
@@ -71,7 +71,8 @@ function AnalyticsEditor({ camera: c }: { camera: Camera }) {
   const [editing, setEditing] = useState<string | null>(null)
   const [showRules, setShowRules] = useState(true)
   const [showObjects, setShowObjects] = useState(true)
-  const main = c.streams.find((s) => s.key === "sub" && s.encoding === "H264") ?? c.streams.find((s) => s.encoding === "H264") ?? c.streams[0]
+  const active = activeStreams(c)
+  const main = active.find((s) => s.key === "sub" && s.encoding === "H264") ?? active.find((s) => s.encoding === "H264") ?? active[0]
 
   if (server.isLoading || catalog.isLoading || !draft) return <Loading />
   if (server.isError) return <ErrorState error={server.error} onRetry={() => server.refetch()} />

@@ -113,7 +113,7 @@ class CameraRuntime:
         return {
             "onvif": f"{base}/onvif/device_service",
             "web": f"{base}/",
-            "rtsp": {e.stream_key: self.rtsp_url(host, e.stream_key) for e in self.state.video_encoders},
+            "rtsp": {e.stream_key: self.rtsp_url(host, e.stream_key) for e in self.state.video_encoders if e.enabled},
             "snapshot": {p.token: f"{base}/snapshot/{p.token}.jpg" for p in self.state.profiles},
         }
 
@@ -406,7 +406,7 @@ class CameraRuntime:
             "source": self.state.source.model_dump(),
             "stream_mode": self.state.stream_mode,
             "streams": [
-                {"key": e.stream_key, "encoding": e.encoding, "width": e.width, "height": e.height, "fps": e.fps, "bitrate_kbps": e.bitrate_kbps}
+                {"key": e.stream_key, "enabled": e.enabled, "encoding": e.encoding, "width": e.width, "height": e.height, "fps": e.fps, "bitrate_kbps": e.bitrate_kbps}
                 for e in self.state.video_encoders
             ],
             "urls": self.urls(),

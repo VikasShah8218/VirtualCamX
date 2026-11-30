@@ -17,7 +17,7 @@ def _resp(op: str, *content):
 
 def _profile(ctx: OnvifContext, token: str | None):
     p = ctx.state.profile(token or "")
-    if p is None:
+    if p is None or not ctx.state.profile_enabled(p):  # disabled stream: profile is hidden
         raise no_profile(token)
     return p
 
@@ -32,7 +32,7 @@ async def get_service_capabilities(ctx: OnvifContext):
 @onvif_operation(M, "GetProfiles", Access.READ_MEDIA)
 async def get_profiles(ctx: OnvifContext):
     st = ctx.state
-    return _resp("GetProfiles", [profile1_xml("trt:Profiles", st, p) for p in st.profiles])
+    return _resp("GetProfiles", [profile1_xml("trt:Profiles", st, p) for p in st.enabled_profiles()])
 
 
 @onvif_operation(M, "GetProfile", Access.READ_MEDIA)

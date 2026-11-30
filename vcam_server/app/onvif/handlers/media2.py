@@ -19,7 +19,7 @@ def _resp(op: str, *content):
 
 def _profile(ctx: OnvifContext, token: str | None):
     p = ctx.state.profile(token or "")
-    if p is None:
+    if p is None or not ctx.state.profile_enabled(p):  # disabled stream: profile is hidden
         raise no_profile(token)
     return p
 
@@ -51,7 +51,7 @@ async def get_profiles(ctx: OnvifContext):
     st = ctx.state
     token = text(ctx.body, "Token")
     types = {(c.text or "").strip() for c in children(ctx.body, "Type")}
-    profiles = st.profiles
+    profiles = st.enabled_profiles()
     if token:
         profiles = [_profile(ctx, token)]
     return _resp("GetProfiles", [profile2_xml(st, p, types) for p in profiles])

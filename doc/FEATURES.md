@@ -112,6 +112,7 @@ Unsupported operations return a proper SOAP fault, as a real camera does.
 | Live source switching | ✅ | Change the footage while the NVR keeps recording. |
 | Media library | ✅ | Register footage folders and pick files from them; shows duration, resolution and codec. |
 | Main / sub / third streams | ✅ | Up to 3 streams per camera, each with its own resolution, fps, bitrate and codec. |
+| Enable / disable a stream | ✅ | A toggle per stream (Streams tab). A disabled stream is not encoded (no CPU), has no RTSP path, and its profile disappears from ONVIF. With every stream off, FFmpeg does not run at all. |
 | Codecs | ✅ | H.264 (Baseline/Main/High), H.265, MJPEG (third stream). CBR or VBR, GOP setting. |
 | Change stream settings from the NVR | ✅ | `SetVideoEncoderConfiguration` really changes the video (resolution, fps, bitrate, codec). |
 | Encode mode | ✅ | Full control: OSD, imaging, digital PTZ and analytics boxes are drawn into the video. CPU-heavy. |

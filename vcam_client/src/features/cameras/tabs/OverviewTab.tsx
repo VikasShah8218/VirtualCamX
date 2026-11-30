@@ -43,7 +43,7 @@ export function OverviewTab({ camera: c }: { camera: Camera }) {
               <div key={s.key} className="rounded-lg border px-3 py-2 text-sm">
                 <div className="flex items-center justify-between">
                   <span className="font-medium capitalize">{s.key}</span>
-                  <span className={cn("text-xs", st?.ready ? "text-status-running" : "text-muted-foreground")}>{st?.ready ? "publishing" : "not ready"}</span>
+                  <span className={cn("text-xs", st?.ready ? "text-status-running" : "text-muted-foreground")}>{s.enabled === false ? "disabled" : st?.ready ? "publishing" : "not ready"}</span>
                 </div>
                 <div className="mt-0.5 flex flex-wrap gap-x-3 text-xs text-muted-foreground">
                   <span>{s.encoding}</span>
